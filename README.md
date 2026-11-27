@@ -212,6 +212,15 @@ the host's build hook URL, **Save and build**. A website can have up to 10 build
 several hosts); every one is built after each change. On statichost.eu with "Enforce authentication", add its API token
 in the same form.
 
+## Where it runs
+
+Tested with a real website (66 pages, collections, a form): statichost.eu, Vercel and Cloudflare Pages (create it with
+"Continue to Pages", framework preset None, and set `SITE_URL` there; set it on statichost.eu too). Netlify: its
+`netlify.toml` sets the build.
+
+Locally and on every host, use a current Node.js 22 (22.23 or later): Astro stops at once on an older one ("Node.js
+v22.14.0 is not supported by Astro").
+
 ## Limits
 
 - A few designs per section type (24 variants, footers included, every Sketchfront design mapped to one) and one per
