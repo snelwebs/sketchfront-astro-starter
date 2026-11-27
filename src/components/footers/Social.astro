@@ -1,0 +1,6 @@
+---
+import type { FooterData } from './data';
+interface Props { footer: FooterData; class?: string }
+const { footer, class: className = 'social' } = Astro.props;
+---
+{footer.social.length > 0 && <ul class={className || undefined}>{footer.social.map((s) => <li><a href={s.url} rel="noopener">{s.name}</a></li>)}</ul>}

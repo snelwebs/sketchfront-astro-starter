@@ -1,0 +1,17 @@
+---
+/** Any other section type: heading, text, photo, items as cards, facts, buttons. */
+import { shown } from '@/lib/content';
+import { Buttons, Card, Facts, Heading, Photo, Rich } from '@/components/parts';
+import type { SectionProps } from "./types";
+type Props = SectionProps;
+const { section, site } = Astro.props;
+const items = shown(section.subMenu);
+---
+<div class="container">
+  <Heading item={section} center />
+  <Rich html={section.fullDesc} />
+  <Photo item={section} class="section-image" />
+  {items.length > 0 && <div class="grid cards">{items.map((item) => <Card item={item} site={site} />)}</div>}
+  <Facts groups={section.textGroups} />
+  <Buttons groups={section.linkGroups} site={site} class="center" />
+</div>

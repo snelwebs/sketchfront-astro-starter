@@ -1,0 +1,33 @@
+---
+/**
+ * The sections, with the page layout's section navigation when its contract has one (left, right, chapters): every
+ * shown section with a title, linking to it. Without one (or with fewer than two to list), the sections alone.
+ */
+import type { Json, Site } from '@/lib/snapshot';
+import { text } from '@/lib/content';
+import Section from '@/components/sections/Section.astro';
+import { chooseSection } from '@/components/sections';
+
+interface Props { sections: Json[]; site: Site; nav?: 'left' | 'right' | 'chapters'; label: string }
+const { sections, site, nav, label } = Astro.props;
+const listed = nav ? sections.filter((section) => text(section.title) && chooseSection(section).show) : [];
+---
+{listed.length < 2 ? sections.map((section) => <Section section={section} site={site} />) : (
+  <div class={`v-with-nav v-with-nav-${nav}`}>
+    <aside class="v-section-nav">
+      <nav aria-label={label}>
+        <ol>
+          {listed.map((section, i) => (
+            <li>
+              <a href={`#section-${section.id}`}>
+                {nav === 'chapters' && <span class="v-chapter" aria-hidden="true">{i + 1}</span>}
+                <span>{text(section.title)}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </aside>
+    <div class="v-with-nav-main">{sections.map((section) => <Section section={section} site={site} />)}</div>
+  </div>
+)}

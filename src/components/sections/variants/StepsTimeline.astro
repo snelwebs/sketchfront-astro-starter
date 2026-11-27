@@ -1,0 +1,14 @@
+---
+/** how_does_works/timeline: one step per row with a number badge. */
+import Steps from './Steps.astro';
+import { Buttons, Heading, Rich } from '@/components/parts';
+import type { SectionProps } from "../types";
+type Props = SectionProps;
+const { section, site } = Astro.props;
+---
+<div class="container narrow">
+  <Heading item={section} center />
+  <Rich html={section.fullDesc} />
+  <Steps section={section} site={site} />
+  <Buttons groups={section.linkGroups} site={site} class="center" />
+</div>

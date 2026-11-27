@@ -1,0 +1,16 @@
+---
+/** cta/split: heading, text and buttons beside the photo (centred without one). */
+import { image } from '@/lib/content';
+import { Buttons, Heading, PhotoFrame, Rich } from '@/components/parts';
+import type { SectionProps } from "../types";
+type Props = SectionProps;
+const { section, site } = Astro.props;
+---
+<div class:list={['container v-split', { 'v-split-solo': !image(section) }]}>
+  <div>
+    <Heading item={section} />
+    <Rich html={section.fullDesc} />
+    <Buttons groups={section.linkGroups} site={site} />
+  </div>
+  <PhotoFrame item={section} />
+</div>

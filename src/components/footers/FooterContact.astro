@@ -1,0 +1,28 @@
+---
+/** Contact band (FooterStyle4): on the dark brand colour, the subtitle as the headline (else the footer's title), the text and contact details; then pages, legal pages, social links. */
+import Rich from '../parts/Rich.astro';
+import Links from './Links.astro';
+import Social from './Social.astro';
+import Contact from './Contact.astro';
+import type { FooterData } from './data';
+interface Props { footer: FooterData }
+const { footer } = Astro.props;
+const hasContact = Boolean(footer.email || footer.phone || footer.address);
+---
+<footer class="site-footer v-footer-contact">
+  <div class="container">
+    <div class="v-footer-contact-top">
+      <div>
+        <h2 class="v-footer-headline">{footer.subtitle || footer.title}</h2>
+        {Boolean(footer.text) && <div class="v-footer-text"><Rich html={footer.text} /></div>}
+      </div>
+      {hasContact && <ul class="v-footer-contact-list"><Contact footer={footer} as="li" /></ul>}
+    </div>
+    <div class="footer-grid">
+      <div><Links links={footer.pages} /></div>
+      <div><Links links={footer.legal} class="legal" /></div>
+      <div><Social footer={footer} class="" /></div>
+    </div>
+    <div class="footer-bottom"><p>{footer.copyright}</p></div>
+  </div>
+</footer>

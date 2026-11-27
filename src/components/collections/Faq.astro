@@ -1,0 +1,16 @@
+---
+/** Questions that open to their answer. */
+import { text } from '@/lib/content';
+import Rich from '@/components/parts/Rich.astro';
+import type { EntriesProps } from './index';
+type Props = EntriesProps;
+const { entries } = Astro.props;
+---
+<div class="accordion">
+  {entries.map((entry) => (
+    <details>
+      <summary>{text(entry.title)}</summary>
+      <Rich html={text(entry.fullDesc) ? entry.fullDesc : entry.shortDesc} />
+    </details>
+  ))}
+</div>

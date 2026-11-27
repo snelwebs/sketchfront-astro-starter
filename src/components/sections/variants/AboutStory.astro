@@ -1,0 +1,37 @@
+---
+/** about_or_contacts/story: text, facts as labelled pairs, items as a list; the photo beside. */
+import type { Json } from '@/lib/snapshot';
+import { image, plain, shown, text } from '@/lib/content';
+import { Buttons, Heading, PhotoFrame, Rich } from '@/components/parts';
+import type { SectionProps } from "../types";
+type Props = SectionProps;
+const { section, site } = Astro.props;
+const pairs = Object.values((section.textGroups ?? {}) as Record<string, Json>)
+  .map((row) => ({ label: text(row?.title), value: text(row?.value) })).filter((row) => row.value);
+const items = shown(section.subMenu);
+---
+<div class:list={['container v-split', { 'v-split-solo': !image(section) }, 'v-top']}>
+  <div>
+    <Heading item={section} />
+    <Rich html={section.fullDesc} />
+    {pairs.length > 0 && (
+      <dl class="v-pairs">
+        {pairs.map((pair) => <div>{pair.label && <dt>{pair.label}</dt>}<dd>{pair.value}</dd></div>)}
+      </dl>
+    )}
+    {items.length > 0 && (
+      <ul class="v-list">
+        {items.map((item) => (
+          <li>
+            {text(item.subTitle) && <p class="eyebrow">{text(item.subTitle)}</p>}
+            <h3>{text(item.title)}</h3>
+            {plain(item.shortDesc || item.fullDesc) && <p>{plain(item.shortDesc || item.fullDesc)}</p>}
+            <Buttons groups={item.linkGroups} site={site} class="small" />
+          </li>
+        ))}
+      </ul>
+    )}
+    <Buttons groups={section.linkGroups} site={site} />
+  </div>
+  <PhotoFrame item={section} />
+</div>

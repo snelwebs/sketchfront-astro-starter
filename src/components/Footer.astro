@@ -1,0 +1,15 @@
+---
+/**
+ * The footer. Its design follows the website's footer layout (settings.footer.layoutName): your own component for that
+ * layout (BY_FOOTER_LAYOUT in footers/index.ts), else its design variant in sections/variants.json (footers/<variant>),
+ * else the columns. Every design reads footerData(). Same choice as the Hugo and Next.js starters.
+ */
+import type { Json, Site } from '@/lib/snapshot';
+import { footerData } from './footers/data';
+import { chooseFooter } from './footers';
+
+interface Props { site: Site }
+const { site } = Astro.props;
+const Design = chooseFooter(String(((site.settings.footer ?? {}) as Json).layoutName ?? ''));
+---
+<Design footer={footerData(site)} />

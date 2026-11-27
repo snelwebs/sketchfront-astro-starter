@@ -1,0 +1,16 @@
+---
+/** headers/split: the main heading, text and buttons beside the photo; facts below. */
+import { image } from '@/lib/content';
+import HeroText from './HeroText.astro';
+import { PhotoFrame } from '@/components/parts';
+import type { SectionProps } from "../types";
+type Props = SectionProps;
+const { section, site } = Astro.props;
+const solo = !image(section);
+---
+<div class="v-hero-soft">
+  <div class:list={['container v-split', { 'v-split-solo v-center': solo }]}>
+    <HeroText section={section} site={site} />
+    <PhotoFrame item={section} priority />
+  </div>
+</div>

@@ -1,0 +1,22 @@
+---
+/** The steps one per row (timeline and split): number, eyebrow, title, text, photo, buttons. */
+import { plain, shown, text } from '@/lib/content';
+import { Badge, Buttons, Photo } from '@/components/parts';
+import type { SectionProps } from "../types";
+type Props = SectionProps;
+const { section, site } = Astro.props;
+---
+<ol class="v-steps">
+  {shown(section.subMenu).map((item, i) => (
+    <li>
+      <Badge n={i + 1} />
+      <div>
+        {text(item.subTitle) && <p class="eyebrow">{text(item.subTitle)}</p>}
+        <h3>{text(item.title)}</h3>
+        {plain(item.shortDesc || item.fullDesc) && <p>{plain(item.shortDesc || item.fullDesc)}</p>}
+        <Photo item={item} class="v-step-photo" />
+        <Buttons groups={item.linkGroups} site={site} class="small" />
+      </div>
+    </li>
+  ))}
+</ol>

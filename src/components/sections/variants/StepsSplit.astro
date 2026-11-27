@@ -1,0 +1,18 @@
+---
+/** how_does_works/split: heading and photo on one side, the steps on the other. */
+import { image } from '@/lib/content';
+import Steps from './Steps.astro';
+import { Buttons, Heading, PhotoFrame, Rich } from '@/components/parts';
+import type { SectionProps } from "../types";
+type Props = SectionProps;
+const { section, site } = Astro.props;
+---
+<div class:list={['container v-split', { 'v-split-solo': !image(section) }, 'v-top']}>
+  <div>
+    <Heading item={section} />
+    <Rich html={section.fullDesc} />
+    <PhotoFrame item={section} />
+    <Buttons groups={section.linkGroups} site={site} />
+  </div>
+  <Steps section={section} site={site} />
+</div>

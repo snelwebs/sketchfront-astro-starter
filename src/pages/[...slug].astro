@@ -1,0 +1,38 @@
+---
+/**
+ * Every web address of the website, in every language (snapshot/routes.json): "/", "/about", "/blog/my-post",
+ * "/nl/over-ons". Each is built once, as a static page (dist/<address>/index.html).
+ */
+import { allRoutes, findRoute, getSite, hasSnapshot } from '@/lib/snapshot';
+import { pageMetadata } from '@/lib/metadata';
+import Base from '@/layouts/Base.astro';
+import Nav from '@/components/Nav.astro';
+import Footer from '@/components/Footer.astro';
+import RouteView from '@/components/routes/RouteView.astro';
+
+export function getStaticPaths() {
+  const addresses = new Set<string>(['/']);
+  for (const list of Object.values(allRoutes())) for (const address of Object.keys(list)) addresses.add(address);
+  return [...addresses].map((address) => ({ params: { slug: address === '/' ? undefined : address.slice(1) } }));
+}
+
+const address = `/${(Astro.params.slug ?? '').split('/').filter(Boolean).map(decodeURIComponent).join('/')}`;
+const found = hasSnapshot() ? findRoute(address) : null;
+const site = getSite(found?.lang);
+---
+{found ? (
+  <Base site={site} meta={pageMetadata(site, address)}>
+    <a class="skip" href="#main">Skip to content</a>
+    <Nav site={site} current={address} />
+    <main id="main"><RouteView route={found.route} site={site} address={address} /></main>
+    <Footer site={site} />
+  </Base>
+) : (
+  /* Before the first fetch: how to get the content. */
+  <Base site={site} meta={{ title: 'No content yet', noindex: true }}>
+    <main class="container notice">
+      <h1>No content yet</h1>
+      <p>Run <code>npm run fetch</code> (with <code>SKETCHFRONT_SITE</code> set), or copy the <code>api/</code> folder of the website download to <code>snapshot/</code>. Then build again.</p>
+    </main>
+  </Base>
+)}

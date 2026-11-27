@@ -1,0 +1,9 @@
+---
+import { tel } from '@/lib/content';
+import type { FooterData } from './data';
+interface Props { footer: FooterData; as?: 'p' | 'li' }
+const { footer, as: Tag = 'p' } = Astro.props;
+---
+{footer.email && <Tag><a href={`mailto:${footer.email}`}>{footer.email}</a></Tag>}
+{footer.phone && <Tag><a href={`tel:${tel(footer.phone)}`}>{footer.phone}</a></Tag>}
+{footer.address && <Tag>{footer.address}</Tag>}

@@ -1,0 +1,18 @@
+---
+/** The title banner of a page, collection or category that does not start with a header section. */
+import type { Json } from '@/lib/snapshot';
+import { image, plain, text } from '@/lib/content';
+
+interface Props { item: Json }
+const { item } = Astro.props;
+const photo = image(item);
+const sub = text(item.subTitle);
+const lead = plain(item.shortDesc);
+---
+<section class:list={['banner', { 'has-image': photo }]} style={photo ? `--banner-image: url("${photo.replace(/"/g, '%22')}")` : undefined}>
+  <div class="container">
+    {sub && <p class="eyebrow">{sub}</p>}
+    <h1>{text(item.title)}</h1>
+    {lead && <p class="lead">{lead}</p>}
+  </div>
+</section>

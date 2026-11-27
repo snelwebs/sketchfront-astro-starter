@@ -1,0 +1,26 @@
+---
+/** content/note: important information in a tinted box; items as short points. */
+import { plain, shown, text } from '@/lib/content';
+import { Buttons, Heading, Rich } from '@/components/parts';
+import type { SectionProps } from "../types";
+type Props = SectionProps;
+const { section, site } = Astro.props;
+const items = shown(section.subMenu);
+---
+<div class="container narrow">
+  <div class="v-note">
+    <Heading item={section} />
+    <Rich html={section.fullDesc} />
+    {items.length > 0 && (
+      <ul class="v-points">
+        {items.map((item) => (
+          <li>
+            {text(item.title) && <strong>{text(item.title)}</strong>}
+            {plain(item.shortDesc || item.fullDesc) && <> {plain(item.shortDesc || item.fullDesc)}</>}
+          </li>
+        ))}
+      </ul>
+    )}
+    <Buttons groups={section.linkGroups} site={site} />
+  </div>
+</div>

@@ -1,0 +1,22 @@
+---
+/** Centred (FooterStyle2): name or logo, the footer text, the menu's pages, social links; legal pages and copyright below. */
+import Rich from '../parts/Rich.astro';
+import Links from './Links.astro';
+import Social from './Social.astro';
+import Brand from './Brand.astro';
+import type { FooterData } from './data';
+interface Props { footer: FooterData }
+const { footer } = Astro.props;
+---
+<footer class="site-footer v-footer-centered">
+  <div class="container">
+    <Brand footer={footer} height={40} />
+    {Boolean(footer.text) && <div class="v-footer-text"><Rich html={footer.text} /></div>}
+    <Links links={footer.pages} class="v-footer-inline" />
+    <Social footer={footer} />
+    <div class="footer-bottom">
+      <Links links={footer.legal} class="v-footer-inline" />
+      <p>{footer.copyright}</p>
+    </div>
+  </div>
+</footer>

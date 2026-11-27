@@ -1,0 +1,14 @@
+---
+/** A coloured band with heading, text and buttons. */
+import { Buttons, Heading, Rich } from '@/components/parts';
+import type { SectionProps } from "./types";
+type Props = SectionProps;
+const { section, site } = Astro.props;
+---
+<div class="container">
+  <div class="cta-band">
+    <Heading item={section} center />
+    <Rich html={section.fullDesc} />
+    <Buttons groups={section.linkGroups} site={site} class="center" />
+  </div>
+</div>

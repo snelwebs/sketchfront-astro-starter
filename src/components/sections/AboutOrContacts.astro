@@ -1,0 +1,21 @@
+---
+/** Text and photo side by side, contact details and buttons; items as cards below. */
+import { image, shown } from '@/lib/content';
+import { Buttons, Card, Facts, Heading, Photo, Rich } from '@/components/parts';
+import type { SectionProps } from "./types";
+type Props = SectionProps;
+const { section, site } = Astro.props;
+const items = shown(section.subMenu);
+---
+<div class:list={['container split', { 'no-image': !image(section) }]}>
+  <div>
+    <Heading item={section} />
+    <Rich html={section.fullDesc} />
+    <Facts groups={section.textGroups} />
+    <Buttons groups={section.linkGroups} site={site} />
+  </div>
+  <Photo item={section} class="section-image" />
+</div>
+{items.length > 0 && (
+  <div class="container"><div class="grid cards">{items.map((item) => <Card item={item} site={site} />)}</div></div>
+)}

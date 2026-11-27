@@ -1,0 +1,6 @@
+---
+import type { FooterData } from './data';
+interface Props { footer: FooterData; height: number }
+const { footer, height } = Astro.props;
+---
+<a class="brand" href={footer.home}>{footer.logo ? <img src={footer.logo} alt={footer.name} height={height} /> : footer.title}</a>

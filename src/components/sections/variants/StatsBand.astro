@@ -1,0 +1,34 @@
+---
+/** logo_clouds_stats/band: the figures (facts, and items with a title) in a coloured band; logos below. */
+import type { Json } from '@/lib/snapshot';
+import { image, plain, shown, text } from '@/lib/content';
+import { Buttons, Heading } from '@/components/parts';
+import type { SectionProps } from "../types";
+type Props = SectionProps;
+const { section, site } = Astro.props;
+const figures: { value: string; label: string; photo?: string }[] = Object.values((section.textGroups ?? {}) as Record<string, Json>)
+  .map((row) => ({ value: text(row?.value), label: text(row?.title) })).filter((f) => f.value);
+const logos: string[] = [];
+for (const item of shown(section.subMenu)) {
+  const title = text(item.title);
+  const photo = image(item);
+  if (photo && !title) logos.push(photo);
+  else figures.push({ value: title, label: plain(item.subTitle || item.shortDesc), photo });
+}
+---
+<div class="container">
+  <Heading item={section} center />
+  {figures.length > 0 && (
+    <div class="v-stat-band">
+      {figures.map((f) => (
+        <div class:list={['stat', { 'v-stat-words': f.value.length > 14 }]}>
+          {f.photo && <img class="logo" src={f.photo} alt="" loading="lazy" />}
+          <strong>{f.value}</strong>
+          {f.label && <span>{f.label}</span>}
+        </div>
+      ))}
+    </div>
+  )}
+  {logos.length > 0 && <div class="stats v-logos">{logos.map((src) => <img class="logo" src={src} alt="" loading="lazy" />)}</div>}
+  <Buttons groups={section.linkGroups} site={site} class="center" />
+</div>

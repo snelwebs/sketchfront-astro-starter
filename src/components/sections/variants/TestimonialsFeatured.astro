@@ -1,0 +1,16 @@
+---
+/** testimonials_or_reviews/featured: the first quote large, the others beside it. */
+import { shown } from '@/lib/content';
+import Quote from './Quote.astro';
+import { Heading } from '@/components/parts';
+import type { SectionProps } from "../types";
+type Props = SectionProps;
+const { section } = Astro.props;
+const items = shown(section.subMenu);
+---
+<div class="container">
+  <Heading item={section} center />
+  <div class:list={['v-featured', { 'v-featured-solo': items.length === 1 }]}>
+    {items.map((item, i) => <Quote item={item} big={i === 0} />)}
+  </div>
+</div>

@@ -1,0 +1,13 @@
+---
+/** The section's published form (formGroup: snapshot <lang>/settings/form/<group>.json), or nothing. */
+import { readData } from '@/lib/snapshot';
+import { formSettings } from '@/lib/forms';
+import CmsForm from '@/components/CmsForm.astro';
+import type { SectionProps } from "./types";
+type Props = SectionProps;
+const { section, site } = Astro.props;
+const group = String(section.formGroup ?? '').replace(/[^A-Za-z0-9._-]+/g, '-');
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const form = group ? readData<Record<string, any>>(`${site.lang}/settings/form/${group}.json`, {}) : {};
+---
+{Array.isArray(form.fields) && <CmsForm form={form} {...formSettings(site)} />}

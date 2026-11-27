@@ -1,0 +1,27 @@
+---
+/** features_or_services/icons: open columns with a number badge; no cards. */
+import { plain, shown, text } from '@/lib/content';
+import { Badge, Buttons, Facts, Heading, Photo, Rich } from '@/components/parts';
+import type { SectionProps } from "../types";
+type Props = SectionProps;
+const { section, site } = Astro.props;
+---
+<div class="container">
+  <Heading item={section} center />
+  <Rich html={section.fullDesc} />
+  <div class="grid v-icons">
+    {shown(section.subMenu).map((item, i) => (
+      <div class="v-icon-item">
+        <Badge n={i + 1} />
+        <h3>{text(item.title)}</h3>
+        {text(item.subTitle) && <p class="v-role">{text(item.subTitle)}</p>}
+        {plain(item.shortDesc || item.fullDesc) && <p>{plain(item.shortDesc || item.fullDesc)}</p>}
+        <Photo item={item} class="v-icon-photo" />
+        <Facts groups={item.textGroups} />
+        <Buttons groups={item.linkGroups} site={site} class="small center" />
+      </div>
+    ))}
+  </div>
+  <Facts groups={section.textGroups} />
+  <Buttons groups={section.linkGroups} site={site} class="center" />
+</div>

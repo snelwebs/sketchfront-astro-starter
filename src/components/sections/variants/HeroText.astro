@@ -1,0 +1,13 @@
+---
+/** The hero's text block (the split and cards headers). */
+import { Buttons, Facts, Heading, Rich } from '@/components/parts';
+import type { SectionProps } from "../types";
+type Props = SectionProps;
+const { section, site } = Astro.props;
+---
+<div>
+  <Heading item={section} level={1} />
+  <Rich html={section.fullDesc} />
+  <Buttons groups={section.linkGroups} site={site} />
+  <Facts groups={section.textGroups} />
+</div>

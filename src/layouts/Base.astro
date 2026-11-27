@@ -1,0 +1,32 @@
+---
+/**
+ * The page frame: the language, the <head> (title, description, indexing, canonical address, other languages, favicon),
+ * the website's colours and fonts. Every page renders its menu, content and footer inside.
+ */
+import type { Site } from '@/lib/snapshot';
+import type { PageMeta } from '@/lib/metadata';
+import Theme from '@/components/Theme.astro';
+import '@/styles/global.css';
+
+interface Props { site: Site; meta: Partial<PageMeta> & { title: string } }
+const { site, meta } = Astro.props;
+---
+<!doctype html>
+<html lang={site.lang} data-background={site.settings.colorScheme?.baseBackground === 'dark' ? 'dark' : 'light'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{meta.title}</title>
+    {meta.description && <meta name="description" content={meta.description} />}
+    {meta.noindex && <meta name="robots" content="noindex, nofollow" />}
+    {meta.canonical && <link rel="canonical" href={meta.canonical} />}
+    {(meta.alternates ?? []).map((alternate) => <link rel="alternate" hreflang={alternate.lang} href={alternate.href} />)}
+    {meta.favicon && <link rel="icon" href={meta.favicon} />}
+    <Theme settings={site.settings} />
+  </head>
+  <body>
+    <slot />
+    {/* The owner is on the free trial: "Built with Sketchfront" (settings.showBadge; goes at the next build after they choose a plan). */}
+    {site.settings.showBadge && <a class="sf-badge" href="https://sketchfront.io/?ref=badge" rel="noopener">Built with Sketchfront</a>}
+  </body>
+</html>

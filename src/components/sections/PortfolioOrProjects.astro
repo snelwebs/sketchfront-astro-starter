@@ -1,0 +1,23 @@
+---
+/** Projects: a photo grid with captions. */
+import { plain, shown, text } from '@/lib/content';
+import { Heading, Photo } from '@/components/parts';
+import type { SectionProps } from "./types";
+type Props = SectionProps;
+const { section } = Astro.props;
+---
+<div class="container">
+  <Heading item={section} center />
+  <div class="grid gallery">
+    {shown(section.subMenu).map((item) => (
+      <figure class="gallery-item">
+        <Photo item={item} />
+        <figcaption>
+          {text(item.subTitle) && <span class="eyebrow">{text(item.subTitle)}</span>}
+          {text(item.title) && <strong>{text(item.title)}</strong>}
+          {plain(item.shortDesc || item.fullDesc) && <span class="caption-text">{plain(item.shortDesc || item.fullDesc)}</span>}
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+</div>

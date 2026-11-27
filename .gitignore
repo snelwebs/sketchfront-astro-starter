@@ -1,0 +1,7 @@
+/node_modules/
+/dist/
+/.astro/
+/snapshot/
+.env
+.env.local
+.DS_Store

@@ -1,0 +1,21 @@
+---
+/** People: portrait, name, role, a line about them. */
+import { plain, shown, text } from '@/lib/content';
+import { Heading, Photo } from '@/components/parts';
+import type { SectionProps } from "./types";
+type Props = SectionProps;
+const { section } = Astro.props;
+---
+<div class="container">
+  <Heading item={section} center />
+  <div class="grid people">
+    {shown(section.subMenu).map((item) => (
+      <div class="person">
+        <Photo item={item} />
+        <h3>{text(item.title)}</h3>
+        {text(item.subTitle) && <p class="muted">{text(item.subTitle)}</p>}
+        {plain(item.shortDesc) && <p>{plain(item.shortDesc)}</p>}
+      </div>
+    ))}
+  </div>
+</div>

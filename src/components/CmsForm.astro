@@ -1,0 +1,160 @@
+---
+/**
+ * A published form of the website (settings/form/<group>): its fields, sent to the Websites API (forms/submit) from the
+ * browser with the website's address, so the message arrives in its Sketchfront admin panel. No key: forms are public,
+ * protected against spam by the CMS (a hidden honeypot field here). The script below sends it.
+ */
+interface Field {
+  name: string;
+  type?: string;
+  label?: string;
+  placeholder?: string;
+  helpText?: string;
+  defaultValue?: string;
+  width?: string;
+  options?: { value: string; label: string }[];
+  validation?: { required?: boolean; maxLength?: number };
+}
+interface Form {
+  form?: { uid?: string; revision?: number; locale?: string };
+  fields?: Field[];
+  settings?: { submitLabel?: string; messages?: { formError?: string; fieldDefaults?: { required?: string } } };
+}
+interface Props { form: Form; api: string; website: string; locale: string }
+
+const { form, api, website, locale } = Astro.props;
+const uid = form.form?.uid ?? '';
+const fields = form.fields ?? [];
+const messages = form.settings?.messages ?? {};
+const config = JSON.stringify({
+  api,
+  website,
+  locale: form.form?.locale || locale,
+  uid,
+  revision: Number(form.form?.revision) || 0,
+  fields: fields.map((field) => ({ name: field.name, consent: field.type === 'consent', required: !!field.validation?.required })),
+  failed: messages.formError || 'Sorry, your message could not be sent. Please try again later.',
+  required: messages.fieldDefaults?.required || 'This field is required.',
+});
+---
+<form class="cms-form" novalidate data-cms-form={config}>
+  <div class="hp" aria-hidden="true">
+    <label>Leave this field empty <input type="text" name="__website" tabindex="-1" autocomplete="off" /></label>
+  </div>
+  <div class="form-grid">
+    {fields.map((field) => {
+      const id = `f-${uid}-${field.name}`;
+      const isRequired = !!field.validation?.required;
+      const label = `${field.label ?? field.name}${isRequired ? ' *' : ''}`;
+      return (
+        <div class:list={['field', { half: field.width === 'half' }]} data-field={field.name}>
+          {field.type === 'consent' ? (
+            <label class="check"><input type="checkbox" id={id} name={field.name} required={isRequired} /> <span>{label}</span></label>
+          ) : (
+            <>
+              <label for={id}>{label}</label>
+              {field.type === 'textarea' || field.type === 'richtext' ? (
+                <textarea id={id} name={field.name} rows="5" required={isRequired} maxlength={field.validation?.maxLength} placeholder={field.placeholder}></textarea>
+              ) : field.type === 'select' ? (
+                <select id={id} name={field.name} required={isRequired}>
+                  <option value="" selected>—</option>
+                  {(field.options ?? []).map((option) => <option value={option.value}>{option.label}</option>)}
+                </select>
+              ) : (
+                <input id={id} name={field.name} type={field.type === 'email' || field.type === 'number' ? field.type : 'text'} required={isRequired}
+                  maxlength={field.validation?.maxLength} placeholder={field.placeholder} value={field.defaultValue} />
+              )}
+              {field.helpText && <small class="help">{field.helpText}</small>}
+            </>
+          )}
+        </div>
+      );
+    })}
+  </div>
+  <p class="form-error" role="alert" hidden></p>
+  <button class="btn btn-primary" type="submit">{form.settings?.submitLabel || 'Send'}</button>
+</form>
+
+<script>
+  type Config = {
+    api: string; website: string; locale: string; uid: string; revision: number;
+    fields: { name: string; consent: boolean; required: boolean }[]; failed: string; required: string;
+  };
+
+  for (const element of document.querySelectorAll<HTMLFormElement>('form[data-cms-form]')) {
+    const config = JSON.parse(element.dataset.cmsForm ?? '{}') as Config;
+    const formError = element.querySelector<HTMLElement>('.form-error')!;
+    const button = element.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+
+    const showErrors = (errors: Record<string, string>) => {
+      for (const wrapper of element.querySelectorAll<HTMLElement>('[data-field]')) {
+        const name = wrapper.dataset.field ?? '';
+        wrapper.querySelector('.field-error')?.remove();
+        const input = element.elements.namedItem(name) as HTMLInputElement | null;
+        if (errors[name]) {
+          input?.setAttribute('aria-invalid', 'true');
+          const message = document.createElement('small');
+          message.className = 'field-error';
+          message.setAttribute('role', 'alert');
+          message.textContent = errors[name];
+          wrapper.append(message);
+        } else {
+          input?.removeAttribute('aria-invalid');
+        }
+      }
+    };
+    const showError = (message: string) => {
+      formError.textContent = message;
+      formError.hidden = !message;
+    };
+
+    element.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const values: Record<string, string | boolean> = {};
+      const missing: Record<string, string> = {};
+      for (const field of config.fields) {
+        const input = element.elements.namedItem(field.name) as HTMLInputElement | null;
+        if (!input) continue;
+        const value = field.consent ? input.checked : input.value.trim();
+        values[field.name] = value;
+        if (field.required && (value === '' || value === false)) missing[field.name] = config.required;
+      }
+      showErrors(missing);
+      showError('');
+      if (Object.keys(missing).length) return;
+      button.disabled = true;
+      try {
+        const response = await fetch(`${config.api}/forms/submit`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-Auth-API-Website-Id': config.website, 'X-Content-Locale': config.locale },
+          body: JSON.stringify({
+            uid: config.uid,
+            revision: config.revision,
+            values,
+            honeypot: (element.elements.namedItem('__website') as HTMLInputElement | null)?.value || '',
+            sourceUrl: location.href,
+          }),
+        });
+        const body = await response.json().catch(() => null);
+        if (response.ok && body?.data) {
+          if (body.data.result === 'redirect' && typeof body.data.redirectUrl === 'string') {
+            location.assign(body.data.redirectUrl);
+            return;
+          }
+          const done = document.createElement('p');
+          done.className = 'form-done';
+          done.setAttribute('role', 'status');
+          done.textContent = body.data.message || 'Thank you!';
+          element.replaceWith(done);
+          return;
+        }
+        showErrors(body?.error?.fieldErrors || {});
+        showError(body?.error?.error || config.failed);
+      } catch {
+        showError(config.failed);
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+</script>

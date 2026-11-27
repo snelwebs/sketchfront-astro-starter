@@ -1,0 +1,16 @@
+---
+/** A form section: heading and text, the contact details, and the published form (formGroup). */
+import { Facts, Heading, Rich } from '@/components/parts';
+import SectionForm from './SectionForm.astro';
+import type { SectionProps } from "./types";
+type Props = SectionProps;
+const { section, site } = Astro.props;
+---
+<div class="container split">
+  <div>
+    <Heading item={section} />
+    <Rich html={section.fullDesc} />
+    <Facts groups={section.textGroups} />
+  </div>
+  <div><SectionForm section={section} site={site} /></div>
+</div>

@@ -1,0 +1,51 @@
+---
+/**
+ * Tabs: one panel shown at a time. In the built HTML (before the page's script runs, or without it) every panel is
+ * shown, under its title; the script below turns them into tabs. Each panel is a named slot: panel-0, panel-1, …
+ */
+interface Props { titles: string[] }
+const { titles } = Astro.props;
+const panels = await Promise.all(titles.map((_, i) => Astro.slots.render(`panel-${i}`)));
+---
+{panels.length < 2 ? panels.map((html) => <Fragment set:html={html} />) : (
+  <div class="tabs" data-tabs>
+    {panels.map((html, i) => (
+      <div class="tab-panel" data-tab-title={titles[i] || `${i + 1}`}>
+        {titles[i] && <h3 class="tab-heading">{titles[i]}</h3>}
+        <Fragment set:html={html} />
+      </div>
+    ))}
+  </div>
+)}
+
+<script>
+  let count = 0;
+  for (const tabs of document.querySelectorAll<HTMLElement>('[data-tabs]')) {
+    const id = `tabs-${++count}`;
+    const panels = [...tabs.querySelectorAll<HTMLElement>(':scope > .tab-panel')];
+    const list = document.createElement('div');
+    list.className = 'tab-list';
+    list.setAttribute('role', 'tablist');
+    const buttons = panels.map((panel, i) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('role', 'tab');
+      button.id = `${id}-tab-${i}`;
+      button.setAttribute('aria-controls', `${id}-panel-${i}`);
+      button.textContent = panel.dataset.tabTitle ?? `${i + 1}`;
+      panel.id = `${id}-panel-${i}`;
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', button.id);
+      panel.querySelector(':scope > .tab-heading')?.remove();
+      button.addEventListener('click', () => select(i));
+      list.append(button);
+      return button;
+    });
+    const select = (active: number) => {
+      buttons.forEach((button, i) => button.setAttribute('aria-selected', String(i === active)));
+      panels.forEach((panel, i) => { panel.hidden = i !== active; });
+    };
+    tabs.prepend(list);
+    select(0);
+  }
+</script>

@@ -1,0 +1,31 @@
+---
+/** features_or_services/rows: one per row, a coloured panel (photo or number) beside the text. */
+import { image, plain, shown, text } from '@/lib/content';
+import { Badge, Buttons, Facts, Heading, Rich } from '@/components/parts';
+import type { SectionProps } from "../types";
+type Props = SectionProps;
+const { section, site } = Astro.props;
+---
+<div class="container">
+  <Heading item={section} center />
+  <Rich html={section.fullDesc} />
+  <div class="v-rows">
+    {shown(section.subMenu).map((item, i) => {
+      const photo = image(item);
+      return (
+        <article class="v-row">
+          <div class="v-row-panel">{photo ? <img src={photo} alt="" loading="lazy" /> : <Badge n={i + 1} />}</div>
+          <div class="v-row-body">
+            {text(item.subTitle) && <p class="eyebrow">{text(item.subTitle)}</p>}
+            <h3>{text(item.title)}</h3>
+            {plain(item.shortDesc || item.fullDesc) && <p>{plain(item.shortDesc || item.fullDesc)}</p>}
+            <Facts groups={item.textGroups} />
+            <Buttons groups={item.linkGroups} site={site} class="small" />
+          </div>
+        </article>
+      );
+    })}
+  </div>
+  <Facts groups={section.textGroups} />
+  <Buttons groups={section.linkGroups} site={site} class="center" />
+</div>

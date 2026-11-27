@@ -1,0 +1,8 @@
+---
+/** The entries in their family's design (index.ts: chooseEntries). */
+import { chooseEntries, type EntriesProps } from './index';
+type Props = EntriesProps & { family?: string };
+const { entries, site, kind, family = '' } = Astro.props;
+const Component = chooseEntries(family);
+---
+<Component entries={entries} site={site} kind={kind} />

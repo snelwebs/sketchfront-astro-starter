@@ -1,0 +1,14 @@
+---
+/** A photo in the design variants' frame (rounded, with a soft accent shape behind it). */
+import type { Json } from '@/lib/snapshot';
+import { image } from '@/lib/content';
+
+interface Props { item: Json; priority?: boolean }
+const { item, priority = false } = Astro.props;
+const src = image(item);
+---
+{src && (
+  <div class="v-photo-frame">
+    <img src={src} alt="" loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} />
+  </div>
+)}

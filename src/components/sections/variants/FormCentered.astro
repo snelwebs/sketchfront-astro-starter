@@ -1,0 +1,14 @@
+---
+/** form/centered: the form under the heading and text; contact details below. */
+import SectionForm from '../SectionForm.astro';
+import { Facts, Heading, Rich } from '@/components/parts';
+import type { SectionProps } from "../types";
+type Props = SectionProps;
+const { section, site } = Astro.props;
+---
+<div class="container narrow">
+  <Heading item={section} center />
+  <Rich html={section.fullDesc} />
+  <SectionForm section={section} site={site} />
+  <Facts groups={section.textGroups} />
+</div>

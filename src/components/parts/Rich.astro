@@ -1,0 +1,9 @@
+---
+/** The owner's formatted text (descriptions), as the website shows it (made safe: safeHtml). */
+import { safeHtml } from '@/lib/content';
+
+interface Props { html: unknown; class?: string }
+const { html, class: className = 'prose' } = Astro.props;
+const safe = safeHtml(html);
+---
+{safe && <div class={className} set:html={safe} />}

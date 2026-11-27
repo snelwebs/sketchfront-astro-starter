@@ -1,0 +1,24 @@
+---
+/** A bar without the footer text (FooterStyle3, FooterStyle6): name or logo and the menu's pages; copyright, legal pages, social links. */
+import Links from './Links.astro';
+import Social from './Social.astro';
+import Brand from './Brand.astro';
+import type { FooterData } from './data';
+interface Props { footer: FooterData }
+const { footer } = Astro.props;
+---
+<footer class="site-footer v-footer-bar">
+  <div class="container">
+    {footer.pages.length > 0 && (
+      <div class="v-footer-row">
+        <Brand footer={footer} height={36} />
+        <Links links={footer.pages} class="v-footer-inline" />
+      </div>
+    )}
+    <div class="v-footer-row footer-bottom">
+      <p>{footer.copyright}</p>
+      <Links links={footer.legal} class="v-footer-inline" />
+      <Social footer={footer} />
+    </div>
+  </div>
+</footer>

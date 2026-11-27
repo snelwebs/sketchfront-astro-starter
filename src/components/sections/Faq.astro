@@ -1,0 +1,21 @@
+---
+/** Questions (items) that open to their answer. */
+import { shown, text } from '@/lib/content';
+import { Buttons, Heading, Rich } from '@/components/parts';
+import type { SectionProps } from "./types";
+type Props = SectionProps;
+const { section, site } = Astro.props;
+---
+<div class="container narrow">
+  <Heading item={section} center />
+  <div class="accordion">
+    {shown(section.subMenu).map((item) => (
+      <details>
+        <summary>{text(item.title)}</summary>
+        {text(item.subTitle) && <p class="eyebrow">{text(item.subTitle)}</p>}
+        <Rich html={item.fullDesc || item.shortDesc} />
+      </details>
+    ))}
+  </div>
+  <Buttons groups={section.linkGroups} site={site} class="center" />
+</div>

@@ -1,0 +1,6 @@
+---
+import type { Link } from './data';
+interface Props { links: Link[]; class?: string }
+const { links, class: className } = Astro.props;
+---
+{links.length > 0 && <ul class={className}>{links.map((link) => <li><a href={link.address}>{link.title}</a></li>)}</ul>}

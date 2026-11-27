@@ -1,0 +1,24 @@
+---
+/** The default: title and text; contact details and social links; legal pages (FooterStyle1, FooterStyle5). */
+import Rich from '../parts/Rich.astro';
+import Links from './Links.astro';
+import Social from './Social.astro';
+import Contact from './Contact.astro';
+import type { FooterData } from './data';
+interface Props { footer: FooterData }
+const { footer } = Astro.props;
+---
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <p class="footer-title">{footer.title}</p>
+      <Rich html={footer.text} />
+    </div>
+    <div>
+      <Contact footer={footer} />
+      <Social footer={footer} />
+    </div>
+    <div><Links links={footer.legal} class="legal" /></div>
+  </div>
+  <div class="container footer-bottom"><p>{footer.copyright}</p></div>
+</footer>

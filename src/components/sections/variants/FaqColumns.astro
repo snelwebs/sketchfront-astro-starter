@@ -1,0 +1,21 @@
+---
+/** faq/columns: questions with their answers in a grid. */
+import { shown, text } from '@/lib/content';
+import { Buttons, Heading, Rich } from '@/components/parts';
+import type { SectionProps } from "../types";
+type Props = SectionProps;
+const { section, site } = Astro.props;
+---
+<div class="container">
+  <Heading item={section} center />
+  <div class="grid v-faq-grid">
+    {shown(section.subMenu).map((item) => (
+      <div class="v-faq-card">
+        {text(item.subTitle) && <p class="eyebrow">{text(item.subTitle)}</p>}
+        <h3>{text(item.title)}</h3>
+        <Rich html={item.fullDesc || item.shortDesc} />
+      </div>
+    ))}
+  </div>
+  <Buttons groups={section.linkGroups} site={site} class="center" />
+</div>

@@ -1,0 +1,28 @@
+---
+/** portfolio_or_projects/rows: photo and text side by side, alternating; facts and buttons. */
+import { image, shown, text } from '@/lib/content';
+import { Buttons, Facts, Heading, Photo, Rich } from '@/components/parts';
+import type { SectionProps } from "../types";
+type Props = SectionProps;
+const { section, site } = Astro.props;
+---
+<div class="container">
+  <Heading item={section} center />
+  <Rich html={section.fullDesc} />
+  <div class="v-project-rows">
+    {shown(section.subMenu).map((item) => (
+      <article class:list={['v-project', { 'v-project-solo': !image(item) }]}>
+        <Photo item={item} />
+        <div>
+          {text(item.subTitle) && <p class="eyebrow">{text(item.subTitle)}</p>}
+          <h3>{text(item.title)}</h3>
+          <Rich html={item.shortDesc || item.fullDesc} />
+          <Facts groups={item.textGroups} />
+          <Buttons groups={item.linkGroups} site={site} class="small" />
+        </div>
+      </article>
+    ))}
+  </div>
+  <Facts groups={section.textGroups} />
+  <Buttons groups={section.linkGroups} site={site} class="center" />
+</div>

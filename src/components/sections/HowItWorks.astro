@@ -1,0 +1,21 @@
+---
+/** Numbered steps. */
+import { plain, shown, text } from '@/lib/content';
+import { Buttons, Heading } from '@/components/parts';
+import type { SectionProps } from "./types";
+type Props = SectionProps;
+const { section, site } = Astro.props;
+---
+<div class="container">
+  <Heading item={section} center />
+  <ol class="steps">
+    {shown(section.subMenu).map((item) => (
+      <li>
+        {text(item.subTitle) && <p class="eyebrow">{text(item.subTitle)}</p>}
+        <h3>{text(item.title)}</h3>
+        {plain(item.shortDesc) && <p>{plain(item.shortDesc)}</p>}
+      </li>
+    ))}
+  </ol>
+  <Buttons groups={section.linkGroups} site={site} class="center" />
+</div>

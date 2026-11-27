@@ -1,0 +1,40 @@
+---
+/**
+ * A collection or one of its categories: banner, text, the categories, then its entries in the collection's design
+ * family (components/collections).
+ */
+import type { Json, Route, Site } from '@/lib/snapshot';
+import { readData } from '@/lib/snapshot';
+import { pageHref, text } from '@/lib/content';
+import { Banner, Rich } from '@/components/parts';
+import Entries from '@/components/collections/Entries.astro';
+import { familyContract, familyOf } from '@/components/collections';
+
+interface Props { route: Route; site: Site; address: string }
+const { route, site, address } = Astro.props;
+const data = readData<Json>(route.file, {});
+let root = data;
+if (route.kind === 'category' && data.rootModule?.id) {
+  root = readData<Json>(`${site.lang}/collections/${data.rootModule.id}.json`, data);
+}
+const family = familyOf(root.templateLayoutName || data.rootModule?.templateLayoutName);
+const entries: Json[] = route.entries ? readData<Json>(route.entries, {}).results ?? [] : [];
+const rootAddress = site.byId[`collection-${root.id}`];
+const categories: Json[] = Array.isArray(root.subCategories) ? root.subCategories : [];
+---
+<Banner item={data} />
+<section class={`section collection collection-${family || 'default'}`} data-opens={familyContract(family).opens}>
+  <div class="container">
+    <Rich html={data.fullDesc} />
+    {categories.length > 0 && (
+      <nav class="chips" aria-label="Categories">
+        {rootAddress && <a href={pageHref(rootAddress)} aria-current={rootAddress === address ? 'page' : undefined}>{text(root.title)}</a>}
+        {categories.map((category) => {
+          const target = site.byId[`category-${category.id}`];
+          return target ? <a href={pageHref(target)} aria-current={target === address ? 'page' : undefined}>{text(category.title)}</a> : null;
+        })}
+      </nav>
+    )}
+    {entries.length > 0 && <Entries entries={entries} site={site} kind="entry" family={family} />}
+  </div>
+</section>

@@ -1,0 +1,23 @@
+---
+/** An address the website does not have (dist/404.html). */
+import { getSite, hasSnapshot } from '@/lib/snapshot';
+import { pageHref, text } from '@/lib/content';
+import Base from '@/layouts/Base.astro';
+import Nav from '@/components/Nav.astro';
+import Footer from '@/components/Footer.astro';
+
+const site = getSite();
+const siteName = text(site.settings.siteName) || site.website;
+---
+<Base site={site} meta={{ title: siteName ? `This page does not exist | ${siteName}` : 'This page does not exist', noindex: true }}>
+  {hasSnapshot() && <Nav site={site} current="" />}
+  <main id="main" class="section">
+    <div class="container narrow center">
+      <p class="eyebrow">404</p>
+      <h1>This page does not exist</h1>
+      <p class="lead">It may have moved, or the address has a typo.</p>
+      <div class="buttons center"><a class="btn btn-primary" href={pageHref('/')}>Home</a></div>
+    </div>
+  </main>
+  {hasSnapshot() && <Footer site={site} />}
+</Base>

@@ -1,0 +1,18 @@
+---
+/** One testimonial: the quote, the person's photo, name and role. */
+import type { Json } from '@/lib/snapshot';
+import { plain, text } from '@/lib/content';
+import { Photo } from '@/components/parts';
+interface Props { item: Json; big?: boolean }
+const { item, big = false } = Astro.props;
+---
+<figure class:list={['quote', { 'v-quote-big': big }]}>
+  <blockquote>{plain(item.shortDesc || item.fullDesc)}</blockquote>
+  <figcaption class="v-quote-by">
+    <Photo item={item} />
+    <div>
+      <strong>{text(item.title)}</strong>
+      {text(item.subTitle) && <span>{text(item.subTitle)}</span>}
+    </div>
+  </figcaption>
+</figure>

@@ -1,0 +1,21 @@
+---
+/**
+ * One section of a page, drawn by the component chooseSection() picks (index.ts), followed by Extras; left out, with a
+ * <template> marker giving the reason, when its contract requires content it does not have. Wrapped in
+ * <section class="section section-<type> layout-<LayoutName>">.
+ */
+import { chooseSection } from './index';
+import Extras from './Extras.astro';
+import type { SectionProps } from './types';
+type Props = SectionProps;
+const { section, site } = Astro.props;
+const { type, layout, key, Component, contract, show } = chooseSection(section);
+---
+{show ? (
+  <section class={`section section-${type} layout-${layout}`} id={`section-${section.id}`} data-template={key}>
+    <Component section={section} site={site} />
+    <Extras section={section} site={site} shows={contract.section} />
+  </section>
+) : (
+  <template data-hidden-section={String(section.id)} data-template={key} data-reason={`needs ${contract.requiresAny.join(' or ')}`}></template>
+)}

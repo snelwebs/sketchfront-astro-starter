@@ -1,0 +1,16 @@
+---
+/** Hero: photo behind, the main heading, buttons, facts. */
+import { image } from '@/lib/content';
+import { Buttons, Facts, Heading } from '@/components/parts';
+import type { SectionProps } from "./types";
+type Props = SectionProps;
+const { section, site } = Astro.props;
+const photo = image(section);
+---
+<div class:list={['hero', { 'has-image': photo }]} style={photo ? `--hero-image: url("${photo.replace(/"/g, '%22')}")` : undefined}>
+  <div class="container">
+    <Heading item={section} level={1} />
+    <Buttons groups={section.linkGroups} site={site} />
+  </div>
+</div>
+{section.textGroups && <div class="container hero-facts"><Facts groups={section.textGroups} /></div>}

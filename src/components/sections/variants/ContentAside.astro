@@ -1,0 +1,23 @@
+---
+/** content/aside: heading and lead beside (kept in view), the full text and items on the other side. */
+import { shown, text } from '@/lib/content';
+import { Buttons, Heading, Rich } from '@/components/parts';
+import type { SectionProps } from "../types";
+type Props = SectionProps;
+const { section, site } = Astro.props;
+---
+<div class="container v-aside">
+  <div class="v-aside-head">
+    <Heading item={section} />
+    <Buttons groups={section.linkGroups} site={site} />
+  </div>
+  <div>
+    <Rich html={section.fullDesc} />
+    {shown(section.subMenu).map((item) => (
+      <div class="v-aside-item">
+        {text(item.title) && <h3>{text(item.title)}</h3>}
+        <Rich html={item.fullDesc || item.shortDesc} />
+      </div>
+    ))}
+  </div>
+</div>

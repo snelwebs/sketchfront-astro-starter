@@ -1,0 +1,18 @@
+---
+/** People: portrait, name, role. */
+import { text } from '@/lib/content';
+import Photo from '@/components/parts/Photo.astro';
+import type { EntriesProps } from './index';
+import { entryAddress } from './index';
+type Props = EntriesProps;
+const { entries, site, kind } = Astro.props;
+---
+<div class="grid people">
+  {entries.map((entry) => (
+    <a class="person" href={entryAddress(site, kind, entry)}>
+      <Photo item={entry} />
+      <h3>{text(entry.title)}</h3>
+      {text(entry.subTitle) && <p class="muted">{text(entry.subTitle)}</p>}
+    </a>
+  ))}
+</div>

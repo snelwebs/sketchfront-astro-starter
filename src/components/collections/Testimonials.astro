@@ -1,0 +1,18 @@
+---
+/** Quotes. */
+import { plain, text } from '@/lib/content';
+import type { EntriesProps } from './index';
+type Props = EntriesProps;
+const { entries } = Astro.props;
+---
+<div class="grid quotes">
+  {entries.map((entry) => (
+    <figure class="quote">
+      <blockquote>{plain(entry.shortDesc || entry.fullDesc)}</blockquote>
+      <figcaption>
+        <strong>{text(entry.title)}</strong>
+        {text(entry.subTitle) && <span>{text(entry.subTitle)}</span>}
+      </figcaption>
+    </figure>
+  ))}
+</div>

@@ -1,0 +1,10 @@
+---
+/** A photo from the content (nothing for none). */
+import type { Json } from '@/lib/snapshot';
+import { image } from '@/lib/content';
+
+interface Props { item: Json | null | undefined; class?: string; alt?: string }
+const { item, class: className, alt = '' } = Astro.props;
+const src = image(item);
+---
+{src && <img class={className} src={src} alt={alt} loading="lazy" />}

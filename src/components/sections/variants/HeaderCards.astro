@@ -1,0 +1,22 @@
+---
+/** headers/cards: the hero, then the items as cards. */
+import { image, shown } from '@/lib/content';
+import HeroText from './HeroText.astro';
+import { Card, PhotoFrame } from '@/components/parts';
+import type { SectionProps } from "../types";
+type Props = SectionProps;
+const { section, site } = Astro.props;
+const items = shown(section.subMenu);
+const solo = !image(section);
+---
+<div class="v-hero-soft">
+  <div class:list={['container v-split', { 'v-split-solo v-center': solo }]}>
+    <HeroText section={section} site={site} />
+    <PhotoFrame item={section} priority />
+  </div>
+  {items.length > 0 && (
+    <div class="container">
+      <div class="grid cards v-hero-cards">{items.map((item) => <Card item={item} site={site} />)}</div>
+    </div>
+  )}
+</div>

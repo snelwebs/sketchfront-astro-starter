@@ -1,0 +1,24 @@
+---
+/** An item of a section as a card: photo, eyebrow, title, text, facts, its buttons. */
+import type { Json, Site } from '@/lib/snapshot';
+import { plain, text } from '@/lib/content';
+import Photo from './Photo.astro';
+import Facts from './Facts.astro';
+import Buttons from './Buttons.astro';
+
+interface Props { item: Json; site: Site }
+const { item, site } = Astro.props;
+const sub = text(item.subTitle);
+const title = text(item.title);
+const desc = plain(item.shortDesc);
+---
+<div class="card">
+  <Photo item={item} />
+  <div class="card-body">
+    {sub && <p class="eyebrow">{sub}</p>}
+    {title && <h3>{title}</h3>}
+    {desc && <p>{desc}</p>}
+    <Facts groups={item.textGroups} />
+    <Buttons groups={item.linkGroups} site={site} class="small" />
+  </div>
+</div>

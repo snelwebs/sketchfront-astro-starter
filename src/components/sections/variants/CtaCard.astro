@@ -1,0 +1,15 @@
+---
+/** cta/card: a centred card, the photo below when there is one. */
+import { Buttons, Heading, Photo, Rich } from '@/components/parts';
+import type { SectionProps } from "../types";
+type Props = SectionProps;
+const { section, site } = Astro.props;
+---
+<div class="container">
+  <div class="v-cta-card">
+    <Heading item={section} center />
+    <Rich html={section.fullDesc} />
+    <Buttons groups={section.linkGroups} site={site} class="center" />
+    <Photo item={section} class="v-cta-photo" />
+  </div>
+</div>

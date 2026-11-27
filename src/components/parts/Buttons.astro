@@ -1,0 +1,19 @@
+---
+/** Buttons (linkGroups), in their order: the first is the main one. */
+import type { Json, Site } from '@/lib/snapshot';
+import { href, isExternal, text } from '@/lib/content';
+
+interface Props { groups: unknown; site: Site; class?: string }
+const { groups, site, class: className = '' } = Astro.props;
+const links = Object.values((groups ?? {}) as Record<string, Json>)
+  .map((link) => ({ title: text(link?.linkTitle), url: String(link?.linkUrl ?? '').trim() }))
+  .filter((link) => link.title && link.url)
+  .map((link) => ({ ...link, target: href(link.url, site.prefix) }));
+---
+{links.length > 0 && (
+  <div class={`buttons ${className}`.trim()}>
+    {links.map((link, i) => (
+      <a class={`btn ${i === 0 ? 'btn-primary' : 'btn-secondary'}`} href={link.target} rel={isExternal(link.target) ? 'noopener' : undefined}>{link.title}</a>
+    ))}
+  </div>
+)}

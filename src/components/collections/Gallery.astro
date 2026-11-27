@@ -1,0 +1,17 @@
+---
+/** A photo grid with captions. */
+import { text } from '@/lib/content';
+import Photo from '@/components/parts/Photo.astro';
+import type { EntriesProps } from './index';
+import { entryAddress } from './index';
+type Props = EntriesProps;
+const { entries, site, kind } = Astro.props;
+---
+<div class="grid gallery">
+  {entries.map((entry) => (
+    <a class="gallery-item" href={entryAddress(site, kind, entry)}>
+      <Photo item={entry} />
+      <span>{text(entry.title)}</span>
+    </a>
+  ))}
+</div>

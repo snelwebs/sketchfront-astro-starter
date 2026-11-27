@@ -1,0 +1,19 @@
+---
+/** A section's heading: eyebrow (subTitle), title, lead (shortDesc). Nothing when all three are empty. */
+import type { Json } from '@/lib/snapshot';
+import { plain, text } from '@/lib/content';
+
+interface Props { item: Json; level?: 1 | 2; center?: boolean }
+const { item, level = 2, center = false } = Astro.props;
+const title = text(item.title);
+const sub = text(item.subTitle);
+const lead = plain(item.shortDesc);
+const Title = level === 1 ? 'h1' : 'h2';
+---
+{(title || sub || lead) && (
+  <header class:list={['section-head', { center }]}>
+    {sub && <p class="eyebrow">{sub}</p>}
+    {title && <Title>{title}</Title>}
+    {lead && <p class="lead">{lead}</p>}
+  </header>
+)}

@@ -1,0 +1,13 @@
+---
+/** testimonials_or_reviews/list: one per row in a narrow column. */
+import { shown } from '@/lib/content';
+import Quote from './Quote.astro';
+import { Heading } from '@/components/parts';
+import type { SectionProps } from "../types";
+type Props = SectionProps;
+const { section } = Astro.props;
+---
+<div class="container narrow">
+  <Heading item={section} center />
+  <div class="v-quote-list">{shown(section.subMenu).map((item) => <Quote item={item} />)}</div>
+</div>

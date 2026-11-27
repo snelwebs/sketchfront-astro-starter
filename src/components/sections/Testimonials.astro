@@ -1,0 +1,22 @@
+---
+/** Quotes: what people say, who they are. */
+import { plain, shown, text } from '@/lib/content';
+import { Heading } from '@/components/parts';
+import type { SectionProps } from "./types";
+type Props = SectionProps;
+const { section } = Astro.props;
+---
+<div class="container">
+  <Heading item={section} center />
+  <div class="grid quotes">
+    {shown(section.subMenu).map((item) => (
+      <figure class="quote">
+        <blockquote>{plain(item.shortDesc || item.fullDesc)}</blockquote>
+        <figcaption>
+          <strong>{text(item.title)}</strong>
+          {text(item.subTitle) && <span>{text(item.subTitle)}</span>}
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+</div>

@@ -1,0 +1,25 @@
+---
+/** Text first: the full description, then items each with their own text, side by side. */
+import { shown, text } from '@/lib/content';
+import { Heading, Rich } from '@/components/parts';
+import type { SectionProps } from "./types";
+type Props = SectionProps;
+const { section } = Astro.props;
+const items = shown(section.subMenu);
+---
+<div class="container narrow">
+  <Heading item={section} />
+  <Rich html={section.fullDesc} />
+</div>
+{items.length > 0 && (
+  <div class="container">
+    <div class="grid columns">
+      {items.map((item) => (
+        <div>
+          {text(item.title) && <h3>{text(item.title)}</h3>}
+          <Rich html={item.fullDesc || item.shortDesc} />
+        </div>
+      ))}
+    </div>
+  </div>
+)}
