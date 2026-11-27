@@ -13,6 +13,7 @@ const items = shown(section.subMenu);
   <Tabs titles={items.map((item) => text(item.title))}>
     {items.map((item, i) => (
       <div slot={`panel-${i}`}>
+        {text(item.subTitle) && <p class="eyebrow">{text(item.subTitle)}</p>}
         <Rich html={item.fullDesc || item.shortDesc} />
         <Photo item={item} class="section-image" />
       </div>

@@ -167,6 +167,7 @@
     ],
     "items": [
       "title",
+      "subtitle",
       "details|description",
       "image"
     ],
