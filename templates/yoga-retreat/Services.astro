@@ -1,0 +1,40 @@
+---
+import { image, shown, text } from '@/lib/content';
+import { Buttons, Facts, Heading, Photo, Rich } from '@/components/parts';
+import type { SectionProps } from '@/components/sections/types';
+
+type Props = SectionProps;
+const { section, site } = Astro.props;
+const items = shown(section.subMenu);
+---
+<div class="container retreat-services">
+  <div class:list={['retreat-services-intro', { 'retreat-services-intro-photo': image(section) }]}>
+    <div>
+      <svg class="retreat-sun" viewBox="0 0 72 44" fill="none" stroke="currentColor" aria-hidden="true">
+        <path d="M3 39h66M17 39a19 19 0 0 1 38 0M36 9V2M14 17l-5-5m49 5 5-5M8 29l-7-2m63 2 7-2" />
+      </svg>
+      <Heading item={section} />
+      <Rich html={section.fullDesc} />
+      <Facts groups={section.textGroups} />
+      <Buttons groups={section.linkGroups} site={site} />
+    </div>
+    <Photo item={section} />
+  </div>
+  {items.length > 0 && (
+    <div class="retreat-service-grid">
+      {items.map((item) => (
+        <article class="retreat-service">
+          {image(item) && <div class="retreat-service-image"><Photo item={item} /></div>}
+          <div class="retreat-service-copy">
+            {text(item.subTitle) && <p class="eyebrow">{text(item.subTitle)}</p>}
+            {text(item.title) && <h3>{text(item.title)}</h3>}
+            <Rich html={item.shortDesc} />
+            <Rich html={item.fullDesc} />
+            <Facts groups={item.textGroups} />
+            <Buttons groups={item.linkGroups} site={site} class="small" />
+          </div>
+        </article>
+      ))}
+    </div>
+  )}
+</div>

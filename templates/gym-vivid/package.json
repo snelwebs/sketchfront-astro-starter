@@ -1,0 +1,28 @@
+{
+  "name": "@sketchfront/astro-gym-vivid",
+  "version": "1.0.1",
+  "type": "module",
+  "description": "Vivid, a campaign-style Gym & Fitness Studio template for Sketchfront Astro.",
+  "files": [
+    "Banner.astro",
+    "Hero.astro",
+    "Offers.astro",
+    "Collection.astro",
+    "template.ts",
+    "styles.css",
+    "section-contracts.json",
+    "assets"
+  ],
+  "exports": {
+    "./package.json": "./package.json"
+  },
+  "peerDependencies": {
+    "astro": "^7.4.12"
+  },
+  "sketchfront": {
+    "framework": "astro",
+    "templateApi": 1,
+    "businessType": "gym-fitness-studio",
+    "label": "Vivid"
+  }
+}

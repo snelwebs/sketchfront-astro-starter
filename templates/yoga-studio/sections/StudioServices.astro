@@ -1,0 +1,44 @@
+---
+import { image, shown, text } from '@/lib/content';
+import { Buttons, Facts, Heading, Photo, Rich } from '@/components/parts';
+import type { SectionProps } from '@/components/sections/types';
+
+type Props = SectionProps;
+const { section, site } = Astro.props;
+const items = shown(section.subMenu);
+---
+<div class="container studio-services">
+  <div class:list={['studio-section-intro', { 'studio-section-intro-photo': image(section) }]}>
+    <div>
+      <Heading item={section} />
+      <Rich html={section.fullDesc} />
+      <Facts groups={section.textGroups} />
+      <Buttons groups={section.linkGroups} site={site} />
+    </div>
+    <Photo item={section} />
+    {!image(section) && (
+      <svg class="studio-service-orbit" viewBox="0 0 200 140" fill="none" aria-hidden="true">
+        <ellipse cx="100" cy="70" rx="93" ry="33" transform="rotate(-27 100 70)" />
+        <ellipse cx="100" cy="70" rx="73" ry="26" transform="rotate(-27 100 70)" />
+        <ellipse cx="100" cy="70" rx="52" ry="19" transform="rotate(-27 100 70)" />
+      </svg>
+    )}
+  </div>
+  {items.length > 0 && (
+    <div class="studio-service-list">
+      {items.map((item) => (
+        <article class:list={['studio-service', { 'studio-service-photo': image(item) }]}>
+          <Photo item={item} />
+          <div class="studio-service-copy">
+            {text(item.subTitle) && <p class="eyebrow">{text(item.subTitle)}</p>}
+            {text(item.title) && <h3>{text(item.title)}</h3>}
+            <Rich html={item.shortDesc} />
+            <Rich html={item.fullDesc} />
+            <Facts groups={item.textGroups} />
+            <Buttons groups={item.linkGroups} site={site} class="small" />
+          </div>
+        </article>
+      ))}
+    </div>
+  )}
+</div>

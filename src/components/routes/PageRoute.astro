@@ -8,7 +8,10 @@
 import type { Json, Route, Site } from '@/lib/snapshot';
 import { readData } from '@/lib/snapshot';
 import { pageHref, plain, shown, text } from '@/lib/content';
-import { Banner, Photo, Rich } from '@/components/parts';
+import template from '@sketchfront/template';
+import { Banner as DefaultBanner, Photo, Rich } from '@/components/parts';
+import PageFaqEntries from '@/components/routes/PageFaqEntries.astro';
+import { hasInlineFaqEntries } from '@/components/routes/faq-page';
 import Entries from '@/components/collections/Entries.astro';
 import SectionsWithNav from './SectionsWithNav.astro';
 import contracts from './contracts.json';
@@ -25,16 +28,19 @@ const isHome = address === (site.prefix || '/');
 const entries: Json[] = route.entries ? readData<Json>(route.entries, {}).results ?? [] : [];
 const contract = PAGES[layout] ?? PAGES.default;
 const asCards = contract.entries === 'cards';
+const inlineFaq = hasInlineFaqEntries(sections, entries);
 
 /** The pages one level under an address. */
 const base = `${address.replace(/\/$/, '')}/`;
 const subPages = contract.subPages !== 'cards' ? [] : Object.entries(site.routes)
   .filter(([child, r]) => r.kind === 'page' && child.startsWith(base) && !child.slice(base.length).includes('/'))
   .map(([child, r]) => ({ address: child, data: readData<Json>(r.file, {}) }));
+const Banner = template.banner ?? DefaultBanner;
 ---
-<template data-page-contract={layout || 'default'} data-entries={contract.entries} data-sub-pages={contract.subPages} data-section-nav={contract.sectionNav ?? 'none'}></template>
+<template data-page-contract={layout || 'default'} data-entries={inlineFaq ? 'inline' : contract.entries} data-sub-pages={contract.subPages} data-section-nav={contract.sectionNav ?? 'none'}></template>
 {!isHome && sections[0]?.subsectionType !== 'headers' && <Banner item={page} />}
-{entries.length > 0 && !asCards && (
+{inlineFaq && <PageFaqEntries entries={entries} site={site} label={text(page.title)} />}
+{!inlineFaq && entries.length > 0 && !asCards && (
   <section class="section entry-nav-section">
     <div class="container">
       <nav class="entry-nav" aria-label={text(page.title)}>
@@ -49,7 +55,7 @@ const subPages = contract.subPages !== 'cards' ? [] : Object.entries(site.routes
   <section class="section"><div class="container narrow"><Rich html={page.fullDesc} /></div></section>
 )}
 <SectionsWithNav sections={sections} site={site} nav={contract.sectionNav} label={text(page.title) || text(site.settings.siteName)} />
-{entries.length > 0 && asCards && (
+{!inlineFaq && entries.length > 0 && asCards && (
   <section class="section"><div class="container"><Entries entries={entries} site={site} kind="page-entry" /></div></section>
 )}
 {subPages.length > 0 && (

@@ -1,0 +1,199 @@
+{
+  "HeaderStyle24": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "image",
+      "links",
+      "facts"
+    ],
+    "items": [],
+    "requiresAny": []
+  },
+  "FeaturesStyle13": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "image",
+      "items",
+      "links",
+      "facts"
+    ],
+    "items": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "image",
+      "links",
+      "facts"
+    ],
+    "requiresAny": []
+  },
+  "FeaturesStyle15": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "image",
+      "items",
+      "links",
+      "facts"
+    ],
+    "items": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "image",
+      "links",
+      "facts"
+    ],
+    "requiresAny": []
+  },
+  "FeaturesStyle37": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "image",
+      "items",
+      "links",
+      "facts"
+    ],
+    "items": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "image",
+      "links",
+      "facts"
+    ],
+    "requiresAny": []
+  },
+  "HowItWorksStyle2": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "links",
+      "image",
+      "items"
+    ],
+    "items": [
+      "title",
+      "subtitle",
+      "description|details",
+      "image",
+      "links"
+    ],
+    "requiresAny": [
+      "items"
+    ]
+  },
+  "HowItWorksStyle6": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "links",
+      "image",
+      "items"
+    ],
+    "items": [
+      "title",
+      "subtitle",
+      "description|details",
+      "image",
+      "links"
+    ],
+    "requiresAny": [
+      "items"
+    ]
+  },
+  "TestimonialsStyle10": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "items",
+      "image"
+    ],
+    "items": [
+      "title",
+      "subtitle",
+      "description|details",
+      "image"
+    ],
+    "requiresAny": [
+      "items"
+    ]
+  },
+  "TestimonialsStyle11": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "items",
+      "image"
+    ],
+    "items": [
+      "title",
+      "subtitle",
+      "description|details",
+      "image"
+    ],
+    "requiresAny": [
+      "items"
+    ]
+  },
+  "logo_clouds_stats": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "facts",
+      "items",
+      "image"
+    ],
+    "items": [
+      "title",
+      "image",
+      "subtitle|description"
+    ],
+    "requiresAny": [
+      "items",
+      "facts"
+    ]
+  },
+  "teams/cards": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "items",
+      "links",
+      "image"
+    ],
+    "items": [
+      "title",
+      "subtitle",
+      "description|details",
+      "image",
+      "facts",
+      "links"
+    ],
+    "requiresAny": [
+      "items"
+    ]
+  }
+}

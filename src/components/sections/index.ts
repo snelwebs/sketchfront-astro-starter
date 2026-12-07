@@ -43,6 +43,7 @@ import ContentAside from './variants/ContentAside.astro';
 import ContentNote from './variants/ContentNote.astro';
 import FormCentered from './variants/FormCentered.astro';
 import FormPhoto from './variants/FormPhoto.astro';
+import template from '@sketchfront/template';
 import variantMap from './variants.json';
 import contracts from './contracts.json';
 import { has } from '@/lib/content';
@@ -101,17 +102,25 @@ export const BY_VARIANT: Record<string, SectionComponent> = {
 const VARIANTS = (variantMap as { variants: Record<string, string> }).variants;
 
 /** Your own designs by the website's layout name, e.g. { FeaturesStyle20: MyFeatures }: used before the variants. */
-export const BY_LAYOUT: Record<string, SectionComponent> = {};
+export const BY_LAYOUT: Partial<Record<string, SectionComponent>> = {};
 
 /** Which component draws a section, its contract, and whether the section is shown (also used by the page's section navigation). */
 export function chooseSection(section: SectionProps['section']) {
   const type = String(section.subsectionType || 'generic');
   const layout = String(section.layoutName || 'default');
   const variant = VARIANTS[layout.toLowerCase()];
-  const key = BY_LAYOUT[layout] ? layout : variant && BY_VARIANT[variant] ? variant : BY_TYPE[type] ? type : 'generic';
-  const Component = BY_LAYOUT[layout] ?? BY_VARIANT[key] ?? BY_TYPE[type] ?? Generic;
-  const contract = CONTRACTS[key];
-  if (!contract) throw new Error(`No contract for the section component "${key}": add it to src/components/sections/contracts.json (docs/TEMPLATE_GUIDE.md).`);
+  const overrides = template.sections;
+  const key = BY_LAYOUT[layout] || overrides?.[layout] ? layout
+    : variant && (BY_VARIANT[variant] || overrides?.[variant]) ? variant
+    : BY_TYPE[type] || overrides?.[type] ? type : 'generic';
+  const local = BY_LAYOUT[layout];
+  const override = local ? undefined : overrides?.[key];
+  const Component = local ?? override ?? BY_VARIANT[key] ?? BY_TYPE[type] ?? Generic;
+  const contract = override ? template.sectionContracts?.[key] : CONTRACTS[key];
+  if (!contract) {
+    const source = override ? 'the selected package’s sectionContracts' : 'src/components/sections/contracts.json';
+    throw new Error(`No contract for section component "${key}". Add it to ${source}.`);
+  }
   const show = !contract.requiresAny.length || contract.requiresAny.some((field) => has(section, field));
   return { type, layout, key, Component, contract, show };
 }

@@ -1,13 +1,34 @@
 ---
 /** One web address, by the kind of its route: page, collection, category, entry, page-entry. */
-import type { Route, Site } from '@/lib/snapshot';
-import PageRoute from './PageRoute.astro';
+import { readData, type Json, type Route, type Site } from '@/lib/snapshot';
+import { familyOf } from '@/components/collections';
+import template from '@sketchfront/template';
+import DefaultPageRoute from './PageRoute.astro';
 import CollectionRoute from './CollectionRoute.astro';
-import EntryRoute from './EntryRoute.astro';
+import DefaultEntryRoute from './EntryRoute.astro';
 
 interface Props { route: Route; site: Site; address: string }
 const { route, site, address } = Astro.props;
+const PageRoute = template.page ?? DefaultPageRoute;
+const EntryRoute = template.entry ?? DefaultEntryRoute;
+const parentAddress = route.kind === 'page-entry' && route.page !== undefined
+  ? site.byId[`page-${route.page}`]
+  : undefined;
+const collectionAddress = route.kind === 'entry' && route.collection !== undefined
+  ? site.byId[`collection-${route.collection}`]
+  : undefined;
+const pageLayout = parentAddress
+  ? String(readData<Json>(site.routes[parentAddress]?.file, {}).templateLayoutName ?? '')
+  : '';
+const collectionFamily = collectionAddress
+  ? familyOf(readData<Json>(site.routes[collectionAddress]?.file, {}).templateLayoutName)
+  : '';
+const fullWidth = Boolean(
+  template.fullWidthPageEntryLayouts?.includes(pageLayout) ||
+  (route.kind === 'entry' && template.fullWidthCollectionEntries) ||
+  template.collections?.[collectionFamily]?.fullWidthEntries
+);
 ---
 {route.kind === 'page' && <PageRoute route={route} site={site} address={address} />}
 {(route.kind === 'collection' || route.kind === 'category') && <CollectionRoute route={route} site={site} address={address} />}
-{(route.kind === 'entry' || route.kind === 'page-entry') && <EntryRoute route={route} site={site} />}
+{(route.kind === 'entry' || route.kind === 'page-entry') && <EntryRoute route={route} site={site} fullWidth={fullWidth} />}

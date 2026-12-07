@@ -1,0 +1,18 @@
+---
+import { shown } from '@/lib/content';
+import { Buttons, Heading, Photo, Rich } from '@/components/parts';
+import Steps from '@/components/sections/variants/Steps.astro';
+import type { SectionProps } from '@/components/sections/types';
+
+type Props = SectionProps;
+const { section, site } = Astro.props;
+---
+<div class="container studio-practice">
+  <div class="studio-practice-copy">
+    <Heading item={section} />
+    <Rich html={section.fullDesc} />
+    <Buttons groups={section.linkGroups} site={site} />
+    <Photo item={section} />
+  </div>
+  {shown(section.subMenu).length > 0 && <Steps section={section} site={site} />}
+</div>

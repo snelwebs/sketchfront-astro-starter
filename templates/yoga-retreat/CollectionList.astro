@@ -1,0 +1,24 @@
+---
+import { plain, text, image } from '@/lib/content';
+import { Photo } from '@/components/parts';
+import { entryAddress, type EntriesProps } from '@/components/collections';
+
+type Props = EntriesProps;
+const { entries, site, kind } = Astro.props;
+---
+<ol class="retreat-collection-list" role="list">
+  {entries.map((entry) => (
+    <li>
+      <a class:list={['retreat-row', { 'retreat-row-photo': image(entry) }]} href={entryAddress(site, kind, entry)}>
+        <Photo item={entry} />
+        <div>
+          {text(entry.catTitle) && <p class="eyebrow">{text(entry.catTitle)}</p>}
+          <h2>{text(entry.title)}</h2>
+          {text(entry.subTitle) && <p>{text(entry.subTitle)}</p>}
+          {plain(entry.shortDesc) && <p>{plain(entry.shortDesc, 180)}</p>}
+        </div>
+        <span aria-hidden="true">→</span>
+      </a>
+    </li>
+  ))}
+</ol>

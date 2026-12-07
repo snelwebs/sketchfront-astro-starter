@@ -1,0 +1,128 @@
+:root {
+  --retreat-surface: color-mix(in srgb, var(--secondary) 8%, var(--bg));
+  --retreat-link: color-mix(in srgb, var(--primary) 30%, var(--text));
+  --retreat-photo-ink: #171815;
+  --retreat-hero-space: clamp(2.5rem, 7vw, 6rem);
+  --space: clamp(2.5rem, 4vw, 4rem);
+}
+
+body { overflow-wrap: anywhere; }
+a, .eyebrow, .back { color: var(--retreat-link); }
+.nav a:is(:hover, [aria-current]) { color: var(--retreat-link); }
+.chips a[aria-current] { background: var(--retreat-link); border-color: var(--retreat-link); color: var(--bg); }
+:where(a, button, summary):focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.section:has(.retreat-cover) { padding-block: 0; }
+.retreat-cover .btn-primary { background: var(--retreat-link); border-color: var(--retreat-link); color: var(--bg); }
+.retreat-cover .btn-secondary { border-color: var(--retreat-link); color: var(--retreat-link); }
+.retreat-cover .btn:hover { box-shadow: inset 0 0 0 1px currentColor; }
+.retreat-cover { position: relative; display: grid; align-items: center; background: var(--retreat-surface); }
+.retreat-cover-content { position: relative; padding-block: var(--retreat-hero-space); text-align: center; }
+.retreat-cover-content .prose { margin-inline: auto; }
+.retreat-cover-content h1, .retreat-banner h1 {
+  font-size: clamp(2.5rem, 1.65rem + 4.7vw, 6rem);
+  line-height: 1.02;
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+.retreat-cover-content .section-head { max-width: 53rem; margin-bottom: 0; }
+.retreat-cover-content .lead { max-width: 58ch; margin-inline: auto; }
+.retreat-cover-photo { min-height: clamp(26rem, 56vw, 45rem); background: var(--retreat-photo-ink); color: white; }
+.retreat-cover-photo::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(0 0 0 / 0.55), rgb(0 0 0 / 0.72) 65%, rgb(0 0 0 / 0.55)); z-index: 1; }
+.retreat-cover-photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.retreat-cover-photo .retreat-cover-content { z-index: 2; }
+.retreat-cover-photo :is(.eyebrow, .lead, a) { color: white; }
+.retreat-cover-photo .btn-secondary { border-color: white; color: white; }
+.retreat-cover-photo .btn-primary { background: white; border-color: white; color: var(--retreat-photo-ink); }
+.retreat-cover :focus-visible, .retreat-row:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.retreat-highlights .facts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1.15rem; }
+.retreat-highlights .facts div { display: block; }
+.retreat-highlights { background: var(--retreat-surface); max-width: none; }
+.retreat-highlights .facts { margin: 0 auto; max-width: calc(var(--container) - var(--gutter) * 2); padding-block: 1.25rem; }
+.retreat-highlights .facts div { border: 0; padding: 0; }
+.retreat-banner { text-align: center; padding-block: var(--space) 0; }
+.retreat-banner > img { width: 100%; max-height: 28rem; object-fit: cover; aspect-ratio: 2.3; border-radius: var(--radius); }
+.retreat-banner > .prose { margin-inline: auto; }
+.retreat-banner-photo > .prose { margin-bottom: 2rem; }
+.retreat-collection-list { padding: 0; margin: 0; list-style: none; border-top: 1px solid var(--border); }
+.retreat-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1rem; text-decoration: none; color: var(--text); padding-block: 1.25rem; border-bottom: 1px solid var(--border); }
+.retreat-row img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; grid-column: 1 / -1; }
+.retreat-row h2 { font-size: clamp(1.3rem, 0.9rem + 1.5vw, 2.15rem); }
+.retreat-row p:last-child { margin-bottom: 0; }
+.retreat-row:hover h2 { text-decoration: underline; text-underline-offset: 0.15em; }
+.retreat-row .eyebrow, .retreat-banner .eyebrow, .retreat-cover:not(.retreat-cover-photo) .eyebrow { color: var(--retreat-link); }
+.retreat-row > span { font-size: 1.5rem; }
+@media (min-width: 620px) {
+  .retreat-row-photo { grid-template-columns: minmax(8rem, 0.3fr) minmax(0, 1fr) auto; gap: 2rem; }
+  .retreat-row img { grid-column: auto; }
+}
+
+:root {
+  --bg: #fff6e8;
+  --surface: #f9e8d0;
+  --retreat-surface: color-mix(in srgb, var(--secondary) 5%, var(--surface));
+  --retreat-rule: color-mix(in srgb, var(--retreat-link) 28%, var(--bg));
+}
+:root[data-background="dark"] {
+  --bg: #231916;
+  --surface: #392820;
+}
+.section:has(.retreat-services) {
+  background: var(--bg);
+}
+.retreat-services-intro {
+  display: grid;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+  margin-bottom: clamp(1.75rem, 3.5vw, 3.25rem);
+}
+.retreat-services-intro > div { max-width: 46rem; }
+.retreat-services-intro > img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 0.5rem;
+}
+.retreat-services-intro h2 {
+  font-size: clamp(2.25rem, 1.6rem + 3vw, 4.5rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+.retreat-sun { display: block; width: 4.5rem; margin-bottom: 1.5rem; color: var(--retreat-link); }
+.retreat-service-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
+  gap: clamp(2rem, 4vw, 3.5rem) clamp(2rem, 4vw, 4rem);
+}
+.retreat-service { min-width: 0; border-top: 1px solid var(--retreat-rule); padding-top: 1rem; }
+.retreat-service-image { overflow: hidden; border-radius: 0.5rem; background: var(--surface); }
+.retreat-service-image > img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.retreat-service-copy { padding-top: clamp(1.25rem, 2vw, 2rem); }
+.retreat-service-copy h3 { font-size: clamp(1.55rem, 1.2rem + 1.5vw, 2.35rem); font-weight: 500; }
+.retreat-service-copy .facts > div { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+.retreat-services :is(.btn-primary, .btn-secondary) { border-color: var(--retreat-link); color: var(--retreat-link); }
+.retreat-services .btn-primary { background: var(--retreat-link); color: var(--bg); }
+.retreat-services .btn:hover { box-shadow: inset 0 0 0 1px currentColor; }
+@media (min-width: 861px) {
+  .retreat-services-intro-photo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .retreat-service-image > img { transition: transform 450ms ease-out; }
+  .retreat-service:is(:hover, :focus-within) .retreat-service-image > img { transform: scale(1.045); }
+}
+
+.layout-TestimonialsStyle5 > .container.narrow { max-width: var(--container); }
+
+/* Each content section owns both edges of its spacing. Hero wrappers provide their own. */
+main :is(.section, .section + .section):not(.section-headers, .entry-nav-section) {
+  padding-block: var(--space);
+}
+.entry-nav-section {
+  padding-block: clamp(1.25rem, 3vw, 2rem);
+  margin-bottom: 0;
+  border-bottom: 1px solid var(--border);
+}
+.v-cta-card { padding-block: clamp(2rem, 5vw, 4rem); }
+.site-footer { margin-top: 0; }

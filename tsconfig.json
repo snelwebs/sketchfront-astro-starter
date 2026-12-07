@@ -4,7 +4,7 @@
   "exclude": ["dist", "snapshot", "node_modules"],
   "compilerOptions": {
     "baseUrl": ".",
-    "paths": { "@/*": ["./src/*"] },
+    "paths": { "@/*": ["./src/*"], "@sketchfront/template": ["./src/templates/default.ts"] },
     "resolveJsonModule": true
   }
 }

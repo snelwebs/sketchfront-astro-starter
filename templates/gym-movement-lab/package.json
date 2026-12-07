@@ -1,0 +1,27 @@
+{
+  "name": "@sketchfront/astro-gym-movement-lab",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Movement Lab, a Gym & Fitness Studio template for Sketchfront Astro.",
+  "files": [
+    "Banner.astro",
+    "Hero.astro",
+    "Offers.astro",
+    "Collection.astro",
+    "template.ts",
+    "styles.css",
+    "section-contracts.json"
+  ],
+  "exports": {
+    "./package.json": "./package.json"
+  },
+  "peerDependencies": {
+    "astro": "^7.4.12"
+  },
+  "sketchfront": {
+    "framework": "astro",
+    "templateApi": 1,
+    "businessType": "gym-fitness-studio",
+    "label": "Movement Lab"
+  }
+}

@@ -1,0 +1,106 @@
+---
+/**
+ * The menu: the home page and the pages and collections shown in the menu, with their sub-pages or categories, and the
+ * language links (to the same page in each language). On phones it opens with a button (a checkbox: no JavaScript).
+ */
+import AppearanceSelect from '@/components/AppearanceSelect.astro';
+import type { Json, Site } from '@/lib/snapshot';
+import { addressIn } from '@/lib/snapshot';
+import { pageHref, text } from '@/lib/content';
+
+interface Props { site: Site; current: string }
+const { site, current } = Astro.props;
+const KIND: Record<string, string> = { page: 'page', 'sub-page': 'page', collection: 'collection', 'collection-category': 'category' };
+const s = site.settings;
+const home = site.prefix || '/';
+const addressOf = (item: Json): string | undefined => site.byId[`${KIND[item.type] ?? 'page'}-${item.id}`];
+const siteName = text(s.siteName) || site.website;
+// The top level of navigation.json is flat (the home page and its children side by side); deeper levels are nested in
+// subMenu (a page's sub-pages, a collection's categories).
+const items = (site.navigation ?? [])
+  .filter((item) => item.showInNavigation === 'yes' && addressOf(item))
+  .map((item) => ({
+    title: text(item.title),
+    address: addressOf(item)!,
+    children: (item.parentId !== null && Array.isArray(item.subMenu) ? item.subMenu : [])
+      .filter((child: Json) => child.showInNavigation === 'yes' && addressOf(child))
+      .map((child: Json) => ({ title: text(child.title), address: addressOf(child)! })),
+  }));
+---
+<header class="site-header">
+  <div class="container nav-bar">
+    <a class="brand" href={pageHref(home)}>
+      {s.siteLogo ? <img src={s.siteLogo} alt={siteName} height="40" /> : <><span class="brand-mark" aria-hidden="true"></span>{siteName}</>}
+    </a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Menu" />
+    <label for="nav-toggle" class="nav-burger" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <path class="menu-lines" d="M4 8h16M4 16h16" />
+        <path class="menu-close" d="m6 6 12 12M18 6 6 18" />
+      </svg>
+    </label>
+    <nav class="nav" aria-label="Main">
+      <ul class="nav-links">
+        {items.map((item) => (
+          <li class={item.children.length ? 'has-children' : undefined}>
+            <a href={pageHref(item.address)} aria-current={item.address === current ? 'page' : undefined}>{item.title}</a>
+            {item.children.length > 0 && (
+              <ul>
+                {item.children.map((child: { title: string; address: string }) => (
+                  <li><a href={pageHref(child.address)} aria-current={child.address === current ? 'page' : undefined}>{child.title}</a></li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+      {site.languages.length > 1 && (
+        <ul class="languages" aria-label="Language">
+          {site.languages.map((language) => (
+            <li>
+              <a href={pageHref(addressIn(site, current, language.code))} hreflang={language.code} lang={language.code}
+                aria-current={language.code === site.lang ? 'true' : undefined} title={language.nativeName ?? language.name ?? undefined}>
+                {language.code.toUpperCase()}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+      <AppearanceSelect />
+    </nav>
+  </div>
+</header>
+
+<script>
+  // The menu row or the menu button, by what fits: <header data-nav-layout="wide"> when the brand and the whole menu fit
+  // on one line, "compact" (the phone menu) when they do not. It measures the real menu (pages, labels, logo, fonts, the
+  // appearance control once its script shows it); 860px and less always get the button. styles.css styles both.
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const bar = header?.querySelector<HTMLElement>('.nav-bar');
+  const brand = bar?.querySelector<HTMLElement>('.brand');
+  const nav = bar?.querySelector<HTMLElement>('.nav');
+  if (header && bar && brand && nav) {
+    const phone = matchMedia('(max-width: 860px)');
+    const update = () => {
+      if (phone.matches) { header.dataset.navLayout = 'compact'; return; }
+      header.dataset.navLayout = 'wide';
+      const barStyle = getComputedStyle(bar);
+      const available = bar.clientWidth - parseFloat(barStyle.paddingLeft) - parseFloat(barStyle.paddingRight);
+      // A wrapper without a box of its own (display: contents, e.g. a component's host element) counts by its children.
+      const parts = Array.from(nav.children)
+        .flatMap((part) => (getComputedStyle(part).display === 'contents' ? Array.from(part.children) : [part]))
+        .filter((part) => part.getClientRects().length > 0);
+      const gap = parseFloat(getComputedStyle(nav).columnGap) || 0;
+      const menu = parts.reduce((width, part) => width + part.getBoundingClientRect().width, 0) + gap * Math.max(parts.length - 1, 0);
+      const needed = brand.getBoundingClientRect().width + (parseFloat(barStyle.columnGap) || 0) + menu;
+      if (needed > available + 0.5) header.dataset.navLayout = 'compact';
+    };
+    const resize = new ResizeObserver(update);
+    resize.observe(bar);
+    const logo = brand.querySelector('img');
+    if (logo) resize.observe(logo);
+    new MutationObserver(update).observe(nav, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['hidden'] });
+    document.fonts?.ready.then(update);
+    update();
+  }
+</script>

@@ -1,0 +1,10 @@
+{
+  "name": "@sketchfront/astro-yoga-studio",
+  "version": "1.2.1",
+  "type": "module",
+  "description": "Editorial yoga studio template for the Sketchfront Astro starter.",
+  "files": ["Banner.astro", "Nav.astro", "template.ts", "styles.css", "section-contracts.json", "sections", "collections", "routes"],
+  "exports": { "./package.json": "./package.json" },
+  "peerDependencies": { "astro": "^7.4.12" },
+  "sketchfront": { "framework": "astro", "templateApi": 1, "businessType": "yoga", "label": "Yoga Studio" }
+}

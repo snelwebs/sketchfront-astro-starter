@@ -1,0 +1,27 @@
+---
+/** teams/cards: photo, name, role, a few words, their buttons. */
+import { plain, shown, text } from '@/lib/content';
+import { Buttons, Facts, Heading, Photo } from '@/components/parts';
+import type { SectionProps } from '@/components/sections/types';
+type Props = SectionProps;
+const { section, site } = Astro.props;
+---
+<div class="container">
+  <Heading item={section} center />
+  <Photo item={section} class="studio-section-photo" />
+  <div class="grid v-people">
+    {shown(section.subMenu).map((item) => (
+      <article class="v-person">
+        <Photo item={item} />
+        <div class="v-person-body">
+          <h3>{text(item.title)}</h3>
+          {text(item.subTitle) && <p class="v-role">{text(item.subTitle)}</p>}
+          {plain(item.shortDesc || item.fullDesc) && <p>{plain(item.shortDesc || item.fullDesc)}</p>}
+          <Facts groups={item.textGroups} />
+          <Buttons groups={item.linkGroups} site={site} class="small" />
+        </div>
+      </article>
+    ))}
+  </div>
+  <Buttons groups={section.linkGroups} site={site} class="center" />
+</div>

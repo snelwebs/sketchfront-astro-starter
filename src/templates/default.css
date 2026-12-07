@@ -1,0 +1,98 @@
+/* Built-in presentation. Packages load their own stylesheet in its place. */
+:root {
+  --container: 79rem;
+  --gutter: clamp(1.15rem, 3.8vw, 3.75rem);
+  --space: clamp(2.5rem, 4vw, 4rem);
+  --default-hero-space: clamp(2.75rem, 5.5vw, 5.25rem);
+  --default-link: color-mix(in srgb, var(--primary) 36%, var(--text));
+  --default-band: color-mix(in srgb, var(--primary) 7%, var(--bg));
+  --default-control: color-mix(in srgb, var(--primary) 10%, var(--bg));
+}
+
+body { overflow-wrap: anywhere; }
+a, .eyebrow, .back { color: var(--default-link); }
+h1, h2, h3 { letter-spacing: -0.035em; text-wrap: balance; }
+h1 { font-size: clamp(2.45rem, 1.65rem + 3.8vw, 5.2rem); line-height: 1.02; }
+h2 { line-height: 1.12; }
+:is(a, button, summary, select):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.skip:focus { z-index: 30; }
+main section[id] { scroll-margin-block-start: 7rem; }
+
+/* Keep an identifiable current page and a distinct utility control. */
+.site-header { box-shadow: 0 3px 14px rgb(0 0 0 / 0.045); }
+.nav-bar { min-height: 4.65rem; }
+.site-header .brand { letter-spacing: -0.045em; }
+.nav-links > li > a { border-radius: 0.5rem; padding-inline: 0.45rem; }
+.nav a:is(:hover, [aria-current]) { color: var(--default-link); background: var(--default-band); }
+.nav-links > li > a[aria-current]::after { inset-inline: 0.45rem; }
+.nav .appearance-select { color: var(--default-link); }
+@media (min-width: 861px) {
+  .site-header .brand { flex: none; white-space: nowrap; }
+  .site-header .nav { flex-wrap: nowrap; gap: 0.6rem; }
+  .site-header .nav-links { gap: clamp(0.18rem, 0.4vw, 0.45rem); }
+  .site-header .nav-links > li > a { white-space: nowrap; }
+  .site-header .nav .appearance-select { padding-inline-start: 0.55rem; }
+}
+@media (min-width: 861px) and (max-width: 1279px) {
+  /* Give the links their own full row when brand, links and utilities cannot fit side by side. */
+  .nav-bar { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .site-header .brand { width: fit-content; max-width: calc(100% - 9rem); min-height: 3.65rem; white-space: normal; }
+  .site-header .nav {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    padding-block: 0.2rem;
+    border-top: 1px solid var(--border);
+  }
+  .site-header .nav-links { justify-content: flex-start; }
+  .site-header .nav .appearance-select { position: absolute; inset-block-start: 0.55rem; inset-inline-end: var(--gutter); border: 0; }
+}
+@media (max-width: 860px) {
+  .nav-bar { min-height: 4rem; }
+  .nav-burger { background: var(--default-control); color: var(--default-link); }
+  .nav { padding-block: 0.8rem 1.15rem; }
+  .nav .nav-links { gap: 0.3rem 0.75rem; }
+  .nav-links > li > a { padding-inline: 0.65rem; }
+  .nav-links > li > a[aria-current]::after { inset-inline: 0.65rem; }
+}
+
+/* One spacing scale for content routes, with heroes and utility rows sized separately. */
+main :is(.section, .section + .section):not(.section-headers, .entry-nav-section, .page-faq-entries) {
+  padding-block: var(--space);
+}
+.section-headers { padding-block: 0; }
+.section-headers :is(.hero, .hero.has-image, .v-hero-soft) {
+  margin-top: 0;
+  padding-block: var(--default-hero-space);
+}
+.section-headers .hero:not(.has-image) { background: var(--default-band); }
+.hero-facts { padding-block: 1rem; }
+.hero-facts .facts { margin-block: 0; }
+.banner { padding-block: var(--space); background-color: var(--default-band); }
+.banner:not(.has-image) { background: var(--default-band); }
+.section-head { margin-bottom: clamp(1.4rem, 3vw, 2.4rem); }
+.section-head > :last-child { margin-bottom: 0; }
+.site-footer { margin-top: 0; }
+.entry-nav-section {
+  padding-block: clamp(1rem, 2.5vw, 1.75rem);
+  margin-bottom: 0;
+  border-bottom: 1px solid var(--border);
+}
+.entry-nav a { min-height: 2.75rem; border-radius: 999px; background: var(--default-band); }
+.entry-nav a:hover { color: var(--default-link); border-color: var(--default-link); }
+.v-cta-card, .cta-band { padding-block: clamp(2rem, 4vw, 3.75rem); }
+.v-cta-card { max-width: none; }
+.btn-primary, .btn-primary:hover, .chips a[aria-current] {
+  background: var(--default-link);
+  border-color: var(--default-link);
+  color: var(--bg);
+}
+.btn-secondary { border-color: var(--default-link); color: var(--default-link); }
+.btn:hover { box-shadow: inset 0 0 0 1px currentColor; }
+.cta-band { background: color-mix(in srgb, var(--primary) 18%, #131824); }
+.cta-band .btn-primary { background: white; border-color: white; color: #131824; }
+.cta-band .btn-secondary, .hero.has-image .btn-secondary { color: white; border-color: white; }
+.cta-band .prose a, .hero.has-image .prose a { color: white; }
+
+.cards, .columns, .v-people { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.quotes, .v-faq-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+.entry-full-width .entry-image { aspect-ratio: 2.15; object-fit: cover; }

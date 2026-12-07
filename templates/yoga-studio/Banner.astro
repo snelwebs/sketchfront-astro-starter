@@ -1,0 +1,22 @@
+---
+/** The title banner of a page, collection or category that does not start with a header section. */
+import type { Json } from '@/lib/snapshot';
+import { image, text } from '@/lib/content';
+import Rich from '@/components/parts/Rich.astro';
+
+interface Props { item: Json }
+const { item } = Astro.props;
+const photo = image(item);
+const sub = text(item.subTitle);
+const title = text(item.title);
+---
+<section class:list={['studio-banner', { 'studio-banner-with-photo': photo }]}>
+  <div class="container studio-banner-grid">
+    <div class="studio-banner-copy">
+      {sub && <p class="eyebrow">{sub}</p>}
+      {title && <h1>{title}</h1>}
+      {item.shortDesc && <div class="lead"><Rich html={item.shortDesc} /></div>}
+    </div>
+    {photo && <img src={photo} alt="" />}
+  </div>
+</section>

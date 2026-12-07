@@ -230,3 +230,8 @@ v22.14.0 is not supported by Astro").
 - Google Fonts load from Google: self-host them if your privacy policy requires it.
 - Forms post to the Sketchfront website: messages arrive in its admin panel.
 - The site is as fresh as its last build.
+
+## Switch template packages
+
+See [Astro template packages](docs/TEMPLATE_PACKAGES.md) to preview Yoga Studio and Yoga Retreat,
+select or install a version, and copy a template into your project for customization.

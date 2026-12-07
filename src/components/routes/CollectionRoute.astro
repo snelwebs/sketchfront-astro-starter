@@ -6,7 +6,8 @@
 import type { Json, Route, Site } from '@/lib/snapshot';
 import { readData } from '@/lib/snapshot';
 import { pageHref, text } from '@/lib/content';
-import { Banner, Rich } from '@/components/parts';
+import template from '@sketchfront/template';
+import { Banner as DefaultBanner, Rich } from '@/components/parts';
 import Entries from '@/components/collections/Entries.astro';
 import { familyContract, familyOf } from '@/components/collections';
 
@@ -18,9 +19,11 @@ if (route.kind === 'category' && data.rootModule?.id) {
   root = readData<Json>(`${site.lang}/collections/${data.rootModule.id}.json`, data);
 }
 const family = familyOf(root.templateLayoutName || data.rootModule?.templateLayoutName);
+const collectionKind = root.rootModule?.config?.moduleEntryKind;
 const entries: Json[] = route.entries ? readData<Json>(route.entries, {}).results ?? [] : [];
 const rootAddress = site.byId[`collection-${root.id}`];
 const categories: Json[] = Array.isArray(root.subCategories) ? root.subCategories : [];
+const Banner = template.banner ?? DefaultBanner;
 ---
 <Banner item={data} />
 <section class={`section collection collection-${family || 'default'}`} data-opens={familyContract(family).opens}>
@@ -35,6 +38,6 @@ const categories: Json[] = Array.isArray(root.subCategories) ? root.subCategorie
         })}
       </nav>
     )}
-    {entries.length > 0 && <Entries entries={entries} site={site} kind="entry" family={family} />}
+    {entries.length > 0 && <Entries entries={entries} site={site} kind="entry" family={family} collectionKind={collectionKind} />}
   </div>
 </section>
