@@ -1,0 +1,12 @@
+{
+  "pageEntriesOnLeft": {
+    "entries": "list",
+    "entryNav": "sidebar",
+    "subPages": "none"
+  },
+  "pageEntriesOnTopStyle2": {
+    "entries": "list",
+    "entryNav": "top",
+    "subPages": "none"
+  }
+}

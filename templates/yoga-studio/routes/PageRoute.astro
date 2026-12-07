@@ -1,0 +1,87 @@
+---
+/**
+ * A page: its sections in order. The page layout's contract (templateLayoutName in ./contracts.json "pages", else
+ * "default") says how the page's own entries are shown (cards after the sections, or a list of their titles before
+ * them; never left out) and whether its sub-pages are shown as cards. A page whose first section is not a header gets
+ * a title banner (not the home page). docs/TEMPLATE_GUIDE.md, section 4.
+ */
+import type { Json, Route, Site } from '@/lib/snapshot';
+import { readData } from '@/lib/snapshot';
+import { pageHref, plain, shown, text } from '@/lib/content';
+import { Photo, Rich } from '@/components/parts';
+import Banner from '../Banner.astro';
+import PageFaqEntries from '@/components/routes/PageFaqEntries.astro';
+import { hasInlineFaqEntries } from '@/components/routes/faq-page';
+import Entries from '@/components/collections/Entries.astro';
+import SectionsWithNav from '@/components/routes/SectionsWithNav.astro';
+import baseContracts from '@/components/routes/contracts.json';
+import pageContracts from './page-contracts.json';
+
+type PageContract = { entries: 'cards' | 'list'; subPages: 'cards' | 'none'; entryNav?: 'sidebar' | 'top'; sectionNav?: 'left' | 'right' | 'chapters' };
+const PAGES = { ...baseContracts.pages, ...pageContracts } as unknown as Record<string, PageContract>;
+
+interface Props { route: Route; site: Site; address: string }
+const { route, site, address } = Astro.props;
+const page = readData<Json>(route.file, {});
+const sections = shown(readData<Json[]>(route.sections, []));
+const layout = String(page.templateLayoutName ?? '');
+const isHome = address === (site.prefix || '/');
+const entries: Json[] = route.entries ? readData<Json>(route.entries, {}).results ?? [] : [];
+const contract = PAGES[layout] ?? PAGES.default;
+const asCards = contract.entries === 'cards';
+const inlineFaq = hasInlineFaqEntries(sections, entries);
+const sidebar = !inlineFaq && entries.length > 0 && !asCards && contract.entryNav === 'sidebar';
+
+/** The pages one level under an address. */
+const base = `${address.replace(/\/$/, '')}/`;
+const subPages = contract.subPages !== 'cards' ? [] : Object.entries(site.routes)
+  .filter(([child, r]) => r.kind === 'page' && child.startsWith(base) && !child.slice(base.length).includes('/'))
+  .map(([child, r]) => ({ address: child, data: readData<Json>(r.file, {}) }));
+---
+<template data-page-contract={layout || 'default'} data-entries={inlineFaq ? 'inline' : contract.entries} data-sub-pages={contract.subPages} data-section-nav={contract.sectionNav ?? 'none'}></template>
+{!isHome && sections[0]?.subsectionType !== 'headers' && <Banner item={page} />}
+<div class:list={{ "studio-page-sidebar container": sidebar }}>
+  {inlineFaq && <PageFaqEntries entries={entries} site={site} label={text(page.title)} />}
+  {!inlineFaq && entries.length > 0 && !asCards && (
+    <div class:list={['entry-nav-section', { 'studio-entry-nav-top': contract.entryNav === 'top' }]}>
+      <div class:list={{ container: !sidebar }}>
+        <nav class="entry-nav" aria-label={text(page.title)}>
+          <ul>
+            {entries.map((entry) => {
+              const target = site.byId[`page-entry-${entry.id}`];
+              const title = text(entry.title);
+              if (!target || !title) return null;
+              return <li><a href={pageHref(target)}>{title}</a></li>;
+            })}
+          </ul>
+        </nav>
+      </div>
+    </div>
+  )}
+  <div class:list={{ "studio-page-main": sidebar }}>
+    {text(page.fullDesc) && (
+      <section class="section"><div class="container narrow"><Rich html={page.fullDesc} /></div></section>
+    )}
+    <SectionsWithNav sections={sections} site={site} nav={contract.sectionNav} label={text(page.title) || text(site.settings.siteName)} />
+    {!inlineFaq && entries.length > 0 && asCards && (
+      <section class="section"><div class="container"><Entries entries={entries} site={site} kind="page-entry" /></div></section>
+    )}
+  </div>
+</div>
+{subPages.length > 0 && (
+  <section class="section">
+    <div class="container">
+      <div class="grid cards">
+        {subPages.map(({ address: child, data }) => (
+          <a class="card link-card" href={pageHref(child)}>
+            <Photo item={data} />
+            <div class="card-body">
+              <h3>{text(data.title)}</h3>
+              {plain(data.shortDesc) && <p>{plain(data.shortDesc, 160)}</p>}
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

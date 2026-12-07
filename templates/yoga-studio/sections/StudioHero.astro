@@ -1,0 +1,24 @@
+---
+import { has, image } from '@/lib/content';
+import { Buttons, Facts, Heading, Rich } from '@/components/parts';
+import type { SectionProps } from '@/components/sections/types';
+
+type Props = SectionProps;
+const { section, site } = Astro.props;
+const photo = image(section);
+---
+<div class="studio-hero">
+  <div class:list={['container studio-hero-grid', { 'studio-hero-with-photo': photo }]}>
+    <div class="studio-hero-copy">
+      <Heading item={section} level={1} />
+      <Rich html={section.fullDesc} />
+      <Buttons groups={section.linkGroups} site={site} />
+    </div>
+    {photo && (
+      <div class="studio-hero-photo">
+        <img src={photo} alt="" fetchpriority="high" />
+      </div>
+    )}
+  </div>
+  {has(section, 'facts') && <div class="container studio-hero-facts"><Facts groups={section.textGroups} /></div>}
+</div>

@@ -1,0 +1,18 @@
+---
+import { image, has } from '@/lib/content';
+import { Buttons, Facts, Heading, Rich } from '@/components/parts';
+import type { SectionProps } from '@/components/sections/types';
+
+type Props = SectionProps;
+const { section, site } = Astro.props;
+const photo = image(section);
+---
+<div class:list={['retreat-cover', { 'retreat-cover-photo': photo }]}>
+  {photo && <img src={photo} alt="" fetchpriority="high" />}
+  <div class="container retreat-cover-content">
+    <Heading item={section} level={1} center />
+    <Rich html={section.fullDesc} />
+    <Buttons groups={section.linkGroups} site={site} class="center" />
+  </div>
+</div>
+{has(section, 'facts') && <div class="container retreat-highlights"><Facts groups={section.textGroups} /></div>}

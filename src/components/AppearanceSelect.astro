@@ -1,0 +1,71 @@
+<label class="appearance-select" hidden>
+  <span class="appearance-label">Appearance</span>
+  <svg class="appearance-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+    <circle cx="12" cy="12" r="8" />
+    <path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor" />
+  </svg>
+  <select data-appearance-select>
+    <option value="default">Site default</option>
+    <option value="light">Light</option>
+    <option value="dark">Dark</option>
+  </select>
+</label>
+
+<script>
+  const root = document.documentElement;
+  for (const select of document.querySelectorAll<HTMLSelectElement>('[data-appearance-select]')) {
+    select.value = root.dataset.appearance ?? 'default';
+    select.closest('label')!.hidden = false;
+    select.addEventListener('change', () => {
+      const mode = select.value;
+      root.dataset.appearance = mode;
+      root.dataset.background = mode === 'default' ? root.dataset.defaultBackground : mode;
+      try {
+        if (mode === 'default') localStorage.removeItem('sketchfront-appearance');
+        else localStorage.setItem('sketchfront-appearance', mode);
+      } catch {
+        // The current page still reflects the choice when storage is disabled.
+      }
+    });
+  }
+</script>
+
+<style>
+  .appearance-select:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex: none;
+    color: var(--text);
+  }
+  .appearance-icon { width: 1.15rem; flex: none; }
+  .appearance-label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  select {
+    min-block-size: 2.5rem;
+    max-inline-size: 100%;
+    border: 0;
+    border-radius: 999px;
+    padding: 0.35rem 0.45rem;
+    color: var(--text);
+    background: transparent;
+    font: inherit;
+    font-size: 0.8rem;
+  }
+  select:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  @media (max-width: 860px) {
+    .appearance-select:not([hidden]) {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+    }
+  }
+</style>

@@ -1,0 +1,40 @@
+---
+/** An entry of a collection or of a page: a way back, photo, title, its facts (custom fields), text, buttons. */
+import type { Json, Route, Site } from '@/lib/snapshot';
+import { readData } from '@/lib/snapshot';
+import { image, pageHref, text } from '@/lib/content';
+import { Buttons, Facts, Photo, Rich } from '@/components/parts';
+
+interface Props { route: Route; site: Site; fullWidth?: boolean }
+const { route, site, fullWidth = false } = Astro.props;
+const entry = readData<Json>(route.file, {});
+let back = '';
+if (route.collection !== undefined) back = site.byId[`collection-${route.collection}`] ?? '';
+if (route.page !== undefined) back = site.byId[`page-${route.page}`] ?? back;
+if (entry.catId && site.byId[`category-${entry.catId}`]) back = site.byId[`category-${entry.catId}`];
+const backTitle = text(entry.catTitle) || (back ? text(readData<Json>(site.routes[back]?.file, {}).title) : '');
+const facts = (Array.isArray(entry.customFields) ? entry.customFields : [])
+  .filter((field: Json) => field && field.value !== null && field.value !== undefined && String(field.value) !== '');
+---
+<article class:list={['section entry', { 'entry-full-width': fullWidth }]}>
+  <header class="container studio-entry-heading">
+    {back && backTitle && <p><a class="back" href={pageHref(back)}>← {backTitle}</a></p>}
+    {text(entry.subTitle) && <p class="eyebrow">{text(entry.subTitle)}</p>}
+    <h1>{text(entry.title)}</h1>
+  </header>
+  <div class:list={['container studio-entry-grid', { 'studio-entry-with-photo': !fullWidth && image(entry) }]}>
+    <Photo item={entry} class="studio-entry-photo" alt={text(entry.title)} />
+    <div class="studio-entry-copy">
+      {facts.length > 0 && (
+        <dl class="facts">
+          {facts.map((field: Json) => (
+            <div><dt>{text(field.label)}</dt><dd>{Array.isArray(field.value) ? field.value.join(', ') : text(field.value)}</dd></div>
+          ))}
+        </dl>
+      )}
+      <Rich html={text(entry.fullDesc) ? entry.fullDesc : entry.shortDesc} />
+      <Facts groups={entry.textGroups} />
+      <Buttons groups={entry.linkGroups} site={site} />
+    </div>
+  </div>
+</article>

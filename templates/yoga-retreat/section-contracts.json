@@ -1,0 +1,81 @@
+{
+  "HeaderStyle24": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "image",
+      "links",
+      "facts"
+    ],
+    "items": [],
+    "requiresAny": []
+  },
+  "FeaturesStyle13": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "image",
+      "items",
+      "links",
+      "facts"
+    ],
+    "items": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "image",
+      "links",
+      "facts"
+    ],
+    "requiresAny": []
+  },
+  "FeaturesStyle15": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "image",
+      "items",
+      "links",
+      "facts"
+    ],
+    "items": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "image",
+      "links",
+      "facts"
+    ],
+    "requiresAny": []
+  },
+  "FeaturesStyle37": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "image",
+      "items",
+      "links",
+      "facts"
+    ],
+    "items": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "image",
+      "links",
+      "facts"
+    ],
+    "requiresAny": []
+  }
+}

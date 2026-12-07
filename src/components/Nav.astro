@@ -3,6 +3,7 @@
  * The menu: the home page and the pages and collections shown in the menu, with their sub-pages or categories, and the
  * language links (to the same page in each language). On phones it opens with a button (a checkbox: no JavaScript).
  */
+import AppearanceSelect from '@/components/AppearanceSelect.astro';
 import type { Json, Site } from '@/lib/snapshot';
 import { addressIn } from '@/lib/snapshot';
 import { pageHref, text } from '@/lib/content';
@@ -32,9 +33,14 @@ const items = (site.navigation ?? [])
       {s.siteLogo ? <img src={s.siteLogo} alt={siteName} height="40" /> : siteName}
     </a>
     <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Menu" />
-    <label for="nav-toggle" class="nav-burger" aria-hidden="true"><span></span><span></span><span></span></label>
+    <label for="nav-toggle" class="nav-burger" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <path class="menu-lines" d="M4 8h16M4 16h16" />
+        <path class="menu-close" d="m6 6 12 12M18 6 6 18" />
+      </svg>
+    </label>
     <nav class="nav" aria-label="Main">
-      <ul>
+      <ul class="nav-links">
         {items.map((item) => (
           <li class={item.children.length ? 'has-children' : undefined}>
             <a href={pageHref(item.address)} aria-current={item.address === current ? 'page' : undefined}>{item.title}</a>
@@ -60,6 +66,7 @@ const items = (site.navigation ?? [])
           ))}
         </ul>
       )}
+      <AppearanceSelect />
     </nav>
   </div>
 </header>

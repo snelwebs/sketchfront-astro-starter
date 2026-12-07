@@ -9,12 +9,13 @@
  *   npm run contract -- --type testimonials_or_reviews      (every design of a section type, and the content)
  *   node scripts/layout-contract.mjs <name> [--snapshot snapshot]
  *
- * Same file in every starter.
+ * The Astro starter also reports section contracts from the selected template package.
  */
 import { readFile, readdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { selectedTemplate } from './template-selection.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const argv = process.argv.slice(2);
@@ -109,8 +110,17 @@ const variant = name ? variants[name.toLowerCase()] : undefined;
 if (variant) console.log(`  mapped to the design variant "${variant}"${variant === 'default' ? ' (the type\'s own template)' : ` (Hugo: sections/variants/${variant}.html; the JS starters: BY_VARIANT["${variant}"])`}`);
 const mine = own.filter(([key]) => key === name || key.endsWith(`/${name}.html`) || (variant && (key === `sections/variants/${variant}.html` || key === variant))
   || (type && (key === type || key.endsWith(`/${type}.html`) || key.startsWith(`sections/variants/${type}/`))));
+const selected = selectedTemplate();
+const packageContracts = selected ? await read(path.join(selected.folder, 'section-contracts.json')) : null;
+const packageMatches = Object.entries(packageContracts ?? {}).filter(([key]) =>
+  key === name || key === variant || (type && (key === type || key.startsWith(`${type}/`)))
+);
+if (selected) console.log(`  selected package: ${selected.manifest.name}@${selected.manifest.version}`);
+for (const [key, c] of packageMatches) {
+  console.log(`  ${key} (package): shows ${words(c.section)}; items ${words(c.items)}; left out without ${words(c.requiresAny)}`);
+}
 for (const [key, c] of mine) console.log(`  ${key}: shows ${words(c.section)}; items ${words(c.items)}; left out without ${words(c.requiresAny)}`);
-if (!mine.length) {
+if (!mine.length && !packageMatches.length) {
   console.log(`  no template for ${name ?? type} of its own: the section type's template renders it (and the extras show what it leaves out).`);
   console.log('  To add one: docs/TEMPLATE_GUIDE.md, section 3.');
 }

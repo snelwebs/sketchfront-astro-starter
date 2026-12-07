@@ -1,0 +1,22 @@
+---
+import { image, plain, text } from '@/lib/content';
+import { Photo } from '@/components/parts';
+import { entryAddress, type EntriesProps } from '@/components/collections';
+
+type Props = EntriesProps;
+const { entries, site, kind } = Astro.props;
+---
+<div class="studio-editorial">
+  {entries.map((entry) => (
+    <a class:list={['studio-editorial-card', { 'studio-editorial-photo': image(entry) }]} href={entryAddress(site, kind, entry)}>
+      <Photo item={entry} />
+      <div class="studio-editorial-copy">
+        {text(entry.catTitle) && <p class="eyebrow">{text(entry.catTitle)}</p>}
+        {text(entry.subTitle) && <p class="studio-editorial-subtitle">{text(entry.subTitle)}</p>}
+        <h2>{text(entry.title)}</h2>
+        {plain(entry.shortDesc) && <p>{plain(entry.shortDesc, 180)}</p>}
+        <span class="studio-arrow" aria-hidden="true">↗</span>
+      </div>
+    </a>
+  ))}
+</div>

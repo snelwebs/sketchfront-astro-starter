@@ -1,0 +1,22 @@
+---
+import { image, plain, text } from '@/lib/content';
+import { Photo } from '@/components/parts';
+import { entryAddress, type EntriesProps } from '@/components/collections';
+
+type Props = EntriesProps;
+const { entries, site, kind, collectionKind } = Astro.props;
+const isSchedule = collectionKind === 'event';
+---
+<div class:list={['floor-collection', { 'floor-schedule': isSchedule, 'floor-gallery': collectionKind === 'gallery' }]}>
+  {entries.map((entry) => (
+    <a class:list={['floor-collection-link', { 'floor-collection-photo': image(entry) }]} href={entryAddress(site, kind, entry)}>
+      <Photo item={entry} />
+      <div class="floor-collection-copy">
+        {text(entry.subTitle) && <p class="eyebrow">{text(entry.subTitle)}</p>}
+        <h2>{text(entry.title)}</h2>
+        {plain(entry.shortDesc) && <p>{plain(entry.shortDesc, 150)}</p>}
+        <span class="floor-collection-arrow" aria-hidden="true">↗</span>
+      </div>
+    </a>
+  ))}
+</div>

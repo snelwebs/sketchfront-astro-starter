@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import { has, image } from '@/lib/content';
+import { Buttons, Facts, Heading, Rich } from '@/components/parts';
+import type { SectionProps } from '@/components/sections/types';
+import athlete from './assets/athlete.png';
+
+type Props = SectionProps;
+const { section, site } = Astro.props;
+const photo = image(section);
+---
+<div class="vivid-hero">
+  <div class="container vivid-hero-grid">
+    <div class="vivid-hero-copy">
+      <Heading item={section} level={1} />
+      <Rich html={section.fullDesc} />
+      <Buttons groups={section.linkGroups} site={site} />
+    </div>
+    <div class="vivid-hero-side">
+      <div class:list={['vivid-hero-art', { 'vivid-cms-photo': photo }]}>
+        {photo ? <img src={photo} alt="" fetchpriority="high" /> : (
+          <Image src={athlete} width={760} format="webp" alt="" loading="eager" fetchpriority="high" />
+        )}
+      </div>
+      {has(section, 'facts') && (
+        <div class="vivid-hero-facts"><Facts groups={section.textGroups} /></div>
+      )}
+    </div>
+  </div>
+</div>

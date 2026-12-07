@@ -132,6 +132,14 @@ for (const [lang, list] of Object.entries(routes)) {
         for (const entry of (await dataOf(route.entries, {})).results ?? []) {
           expect('page entries', 'entry title', entry.title);
           expectLink('page entries', 'entry', byId[`page-entry-${entry.id}`], entry.title);
+          if (/data-entries="inline"/.test(main)) {
+            const answer = main.match(new RegExp(`<details[^>]*data-faq-entry="${entry.id}"[^>]*>([\\s\\S]*?)</details>`))?.[1];
+            if (!answer) problems.push(`${address} page entries: inline answer missing for entry ${entry.id}`);
+            else {
+              expect('inline FAQ', 'question', entry.title, norm(answer));
+              expect('inline FAQ', 'answer', textOf(entry.fullDesc) ? entry.fullDesc : entry.shortDesc, norm(answer));
+            }
+          }
         }
       }
       // The page layout's section navigation (data-section-nav): every shown section with a title, linked.

@@ -1,0 +1,52 @@
+---
+import { pageHref, text } from '@/lib/content';
+import { readData, type Json, type Site } from '@/lib/snapshot';
+import { Buttons, Facts, Photo, Rich } from '@/components/parts';
+
+interface Props { entries: Json[]; site: Site; label: string }
+const { entries, site, label } = Astro.props;
+const questions = entries.map((entry) => {
+  const target = site.byId[`page-entry-${entry.id}`];
+  const detail = readData<Json>(site.routes[target]?.file, {});
+  const fields: Json[] = detail.customFields ?? entry.customFields ?? [];
+  return {
+    entry,
+    target,
+    photo: { ...entry, ...detail },
+    fields: Array.isArray(fields) ? fields.filter((field) => text(field?.value)) : [],
+    answer: [entry.fullDesc, detail.fullDesc, entry.shortDesc, detail.shortDesc].find((value) => text(value)),
+    facts: detail.textGroups ?? entry.textGroups,
+    links: detail.linkGroups ?? entry.linkGroups,
+  };
+});
+---
+<section class="section page-faq-entries" aria-label={label}>
+  <div class="container">
+    <div class="page-faq-list">
+      {questions.map(({ entry, target, photo, fields, answer, facts, links }) => (
+        <details class="page-faq-question" data-faq-entry={String(entry.id)}>
+          <summary>
+            <span>{text(entry.title)}</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path class="page-faq-plus" d="M12 5v14" />
+            </svg>
+          </summary>
+          <div class="page-faq-answer">
+            {text(entry.subTitle) && <p class="eyebrow">{text(entry.subTitle)}</p>}
+            <Photo item={photo} />
+            <Rich html={answer} />
+            {fields.length > 0 && (
+              <dl class="facts">
+                {fields.map((field) => <div><dt>{text(field.label)}</dt><dd>{text(field.value)}</dd></div>)}
+              </dl>
+            )}
+            <Facts groups={facts} />
+            <Buttons groups={links} site={site} />
+            {target && <a class="page-faq-permalink" href={pageHref(target)}>Open answer on its own page</a>}
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

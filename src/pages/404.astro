@@ -3,10 +3,12 @@
 import { getSite, hasSnapshot } from '@/lib/snapshot';
 import { pageHref, text } from '@/lib/content';
 import Base from '@/layouts/Base.astro';
-import Nav from '@/components/Nav.astro';
+import DefaultNav from '@/components/Nav.astro';
+import template from '@sketchfront/template';
 import Footer from '@/components/Footer.astro';
 
 const site = getSite();
+const Nav = template.nav ?? DefaultNav;
 const siteName = text(site.settings.siteName) || site.website;
 ---
 <Base site={site} meta={{ title: siteName ? `This page does not exist | ${siteName}` : 'This page does not exist', noindex: true }}>

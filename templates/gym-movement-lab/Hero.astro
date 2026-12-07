@@ -1,0 +1,33 @@
+---
+import { image } from '@/lib/content';
+import { Buttons, Facts, Heading, Rich } from '@/components/parts';
+import type { SectionProps } from '@/components/sections/types';
+
+type Props = SectionProps;
+const { section, site } = Astro.props;
+const photo = image(section);
+---
+<div class="lab-hero">
+  <div class:list={['container lab-hero-layout', { 'lab-hero-with-photo': photo }]}>
+    <div class="lab-hero-copy">
+      <Heading item={section} level={1} center={!photo} />
+      <Rich html={section.fullDesc} />
+      <Buttons groups={section.linkGroups} site={site} class={!photo ? 'center' : undefined} />
+    </div>
+    <div class="lab-hero-art">
+      {photo ? <img src={photo} alt="" fetchpriority="high" /> : (
+        <svg viewBox="0 0 520 520" fill="none" aria-hidden="true">
+          <circle class="lab-disc" cx="260" cy="260" r="205" />
+          <g class="lab-orbits" transform="rotate(-20 260 260)">
+            <ellipse cx="260" cy="260" rx="226" ry="89" />
+            <ellipse cx="260" cy="260" rx="226" ry="89" transform="rotate(45 260 260)" />
+            <ellipse cx="260" cy="260" rx="226" ry="89" transform="rotate(90 260 260)" />
+            <ellipse cx="260" cy="260" rx="226" ry="89" transform="rotate(135 260 260)" />
+          </g>
+          <circle class="lab-core" cx="260" cy="260" r="30" />
+        </svg>
+      )}
+    </div>
+  </div>
+  <div class="container lab-facts"><Facts groups={section.textGroups} /></div>
+</div>

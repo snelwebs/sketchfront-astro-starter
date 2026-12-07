@@ -1,0 +1,23 @@
+---
+import { image, plain, text } from '@/lib/content';
+import { Photo } from '@/components/parts';
+import { entryAddress, type EntriesProps } from '@/components/collections';
+
+type Props = EntriesProps;
+const { entries, site, kind, collectionKind } = Astro.props;
+---
+<div class:list={['lab-collection', { 'lab-classes': collectionKind === 'service', 'lab-gallery': collectionKind === 'gallery', 'lab-agenda': collectionKind === 'event' }]}>
+  {entries.map((entry) => (
+    <article class:list={['lab-collection-item', { 'lab-collection-photo': image(entry) }]}>
+      <a href={entryAddress(site, kind, entry)}>
+        <Photo item={entry} />
+        <div class="lab-collection-copy">
+          {text(entry.subTitle) && <p class="eyebrow">{text(entry.subTitle)}</p>}
+          <h2>{text(entry.title)}</h2>
+          {plain(entry.shortDesc) && <p>{plain(entry.shortDesc, 160)}</p>}
+          <span class="lab-collection-arrow" aria-hidden="true">→</span>
+        </div>
+      </a>
+    </article>
+  ))}
+</div>

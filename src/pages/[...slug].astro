@@ -6,7 +6,8 @@
 import { allRoutes, findRoute, getSite, hasSnapshot } from '@/lib/snapshot';
 import { pageMetadata } from '@/lib/metadata';
 import Base from '@/layouts/Base.astro';
-import Nav from '@/components/Nav.astro';
+import DefaultNav from '@/components/Nav.astro';
+import template from '@sketchfront/template';
 import Footer from '@/components/Footer.astro';
 import RouteView from '@/components/routes/RouteView.astro';
 
@@ -19,6 +20,7 @@ export function getStaticPaths() {
 const address = `/${(Astro.params.slug ?? '').split('/').filter(Boolean).map(decodeURIComponent).join('/')}`;
 const found = hasSnapshot() ? findRoute(address) : null;
 const site = getSite(found?.lang);
+const Nav = template.nav ?? DefaultNav;
 ---
 {found ? (
   <Base site={site} meta={pageMetadata(site, address)}>

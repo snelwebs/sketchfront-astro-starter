@@ -7,22 +7,36 @@ import type { Site } from '@/lib/snapshot';
 import type { PageMeta } from '@/lib/metadata';
 import Theme from '@/components/Theme.astro';
 import '@/styles/global.css';
+import '@sketchfront/template/styles.css';
 
 interface Props { site: Site; meta: Partial<PageMeta> & { title: string } }
 const { site, meta } = Astro.props;
+const colorScheme = { ...site.settings.colorScheme, ...__SKETCHFRONT_THEME__ };
+const background = colorScheme.baseBackground === 'dark' ? 'dark' : 'light';
 ---
 <!doctype html>
-<html lang={site.lang} data-background={site.settings.colorScheme?.baseBackground === 'dark' ? 'dark' : 'light'}>
+<html lang={site.lang} data-background={background} data-default-background={background}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      try {
+        const mode = localStorage.getItem('sketchfront-appearance');
+        if (mode === 'light' || mode === 'dark') {
+          document.documentElement.dataset.appearance = mode;
+          document.documentElement.dataset.background = mode;
+        }
+      } catch {
+        // Keep the site default when storage is unavailable.
+      }
+    </script>
     <title>{meta.title}</title>
     {meta.description && <meta name="description" content={meta.description} />}
     {meta.noindex && <meta name="robots" content="noindex, nofollow" />}
     {meta.canonical && <link rel="canonical" href={meta.canonical} />}
     {(meta.alternates ?? []).map((alternate) => <link rel="alternate" hreflang={alternate.lang} href={alternate.href} />)}
     {meta.favicon && <link rel="icon" href={meta.favicon} />}
-    <Theme settings={site.settings} />
+    <Theme settings={{ ...site.settings, colorScheme }} />
   </head>
   <body>
     <slot />

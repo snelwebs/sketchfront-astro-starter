@@ -1,0 +1,18 @@
+---
+import { text } from '@/lib/content';
+import { Photo, Rich } from '@/components/parts';
+import type { Json } from '@/lib/snapshot';
+
+interface Props { item: Json }
+const { item } = Astro.props;
+const title = text(item.title);
+const subtitle = text(item.subTitle);
+---
+<header class="container lab-banner">
+  <div class="lab-banner-copy">
+    {subtitle && <p class="eyebrow">{subtitle}</p>}
+    {title && <h1>{title}</h1>}
+    <Rich html={item.shortDesc} />
+  </div>
+  <Photo item={item} />
+</header>

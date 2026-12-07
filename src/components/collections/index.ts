@@ -5,6 +5,7 @@
  */
 import type { Json, Site } from '@/lib/snapshot';
 import { pageHref } from '@/lib/content';
+import template from '@sketchfront/template';
 import contracts from '@/components/routes/contracts.json';
 import Cards from './Cards.astro';
 import List from './List.astro';
@@ -18,6 +19,8 @@ export type EntriesProps = {
   site: Site;
   /** "entry" (a collection's) or "page-entry" (a page's own): how their addresses are found. */
   kind: 'entry' | 'page-entry';
+  /** Content kind from the collection's root module, independent of its layout family. */
+  collectionKind?: string;
 };
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -46,10 +49,12 @@ export function familyOf(design: unknown): string {
 
 /** A family's contract (routes/contracts.json "collections"): its template and how entries open. */
 export function familyContract(family: string): { template: string; opens: 'page' | 'inline' } {
+  const override = template.collections?.[family];
+  if (override && !BY_FAMILY[family]) return { template: override.template, opens: override.opens };
   const families = (contracts.collections ?? {}) as unknown as Record<string, { template: string; opens: 'page' | 'inline' }>;
   return families[family] ?? families.default;
 }
 
 export function chooseEntries(family = ''): EntriesComponent {
-  return BY_FAMILY[family] ?? BY_TEMPLATE[familyContract(family).template] ?? Cards;
+  return BY_FAMILY[family] ?? template.collections?.[family]?.component ?? BY_TEMPLATE[familyContract(family).template] ?? Cards;
 }
