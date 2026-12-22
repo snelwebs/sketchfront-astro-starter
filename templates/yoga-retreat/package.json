@@ -1,6 +1,7 @@
 {
   "name": "@sketchfront/astro-yoga-retreat",
   "version": "1.2.1",
+  "license": "MIT",
   "type": "module",
   "description": "Photo-led yoga retreat template for the Sketchfront Astro starter.",
   "files": ["Banner.astro", "Cover.astro", "CollectionList.astro", "Services.astro", "template.ts", "styles.css", "section-contracts.json"],

@@ -1,6 +1,7 @@
 {
   "name": "@sketchfront/astro-gym-training-floor",
   "version": "1.0.0",
+  "license": "MIT",
   "type": "module",
   "description": "Training Floor, a Gym & Fitness Studio template for Sketchfront Astro.",
   "files": [

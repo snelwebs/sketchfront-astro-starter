@@ -1,6 +1,7 @@
 {
   "name": "@sketchfront/astro-gym-movement-lab",
   "version": "1.0.0",
+  "license": "MIT",
   "type": "module",
   "description": "Movement Lab, a Gym & Fitness Studio template for Sketchfront Astro.",
   "files": [

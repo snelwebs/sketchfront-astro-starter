@@ -1,6 +1,7 @@
 {
   "name": "@sketchfront/astro-gym-vivid",
   "version": "1.0.1",
+  "license": "MIT",
   "type": "module",
   "description": "Vivid, a campaign-style Gym & Fitness Studio template for Sketchfront Astro.",
   "files": [

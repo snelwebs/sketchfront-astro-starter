@@ -1,5 +1,6 @@
 {
   "name": "sketchfront-astro-starter",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "scripts": {

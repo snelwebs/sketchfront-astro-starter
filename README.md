@@ -235,3 +235,7 @@ v22.14.0 is not supported by Astro").
 
 See [Astro template packages](docs/TEMPLATE_PACKAGES.md) to preview Yoga Studio and Yoga Retreat,
 select or install a version, and copy a template into your project for customization.
+
+## Licence
+
+MIT: you may use, change and share your copy, also for client websites. See [LICENSE](LICENSE).
